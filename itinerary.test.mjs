@@ -12,7 +12,7 @@ test('ordinary days retain an 08:00 start and every day has a schedule', async (
   assert.equal(schedules.length, 14);
   for (let i=0; i<schedules.length; i++) {
     const day=Number(schedules[i][1]);
-    if ([4,5,8,17].includes(day)) continue;
+    if ([4,5,6,8,17].includes(day)) continue;
     const section=html.slice(schedules[i].index,schedules[i+1]?.index??html.indexOf('id="plans"'));
     for (const [,time] of section.matchAll(/<time datetime="(\d\d:\d\d)">/g)) assert.ok(time>='08:00',day+' starts at '+time);
   }
@@ -181,6 +181,8 @@ test('arrival route visits Polonnaruwa before Sigiriya and restores Kandy temple
   assert.match(card(5),/Overnight Sigiriya/);
   assert.match(card(5),/14:30/);
   assert.match(card(6),/Temple of the Tooth/);
+  assert.match(card(6),/Elephant safari near Sigiriya · 06:30–10:00/);
+  assert.match(card(6),/dawn elephant safari/);
   assert.match(card(6),/Overnight Kandy/);
   assert.match(card(7),/Labookellie/);
   assert.match(html,/If arrival or traffic delays/);
