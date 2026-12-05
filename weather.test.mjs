@@ -14,6 +14,9 @@ test('every itinerary day has a live weather control', () => {
   assert.match(html, /aria-expanded="false"/);
   assert.match(html, /<symbol id="i-sun"/);
   assert.match(html, /<use href="#i-clock"\/><\/svg><\/span>/);
+  assert.ok(!/<div class="date"><button/.test(html), 'Weather button must not sit inside the date div');
+  assert.match(html, /DEC \u00b7 Together<\/div><button aria-expanded="false" class="weather-toggle"/);
+  assert.match(html, /style="display:none" xmlns="http:\/\/www.w3.org\/2000\/svg"/);
   assert.ok(!/[☀🌤⛅☁🌫🌦🌧🌨⛈🌡⏳🗓]|[\u{1F000}-\u{1FAFF}]/u.test(html), 'Emoji icons remain');
 });
 
