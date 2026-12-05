@@ -139,7 +139,27 @@
       background: #dcefe7
     }
 
+    .icon {
+      width: 1em;
+      height: 1em;
+      vertical-align: -.125em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
     .weather-icon {
+      font-size: 15px;
+      line-height: 1
+    }
+
+    .weather-icon .icon {
+      width: 15px;
+      height: 15px
+    }
+
       font-size: 15px;
       line-height: 1
     }
@@ -1197,6 +1217,33 @@
 </head>
 
 <body>
+<svg aria-hidden="true" hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M12 2 3 9h18l-9-7z"/><path d="M5 9v12M9.5 9v12M14.5 9v12M19 9v12"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9"/><path d="M2 16h20"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 2-3 7 9H2z"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="12" cy="15" r="3.5"/><circle cx="6" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/></symbol>
+  <symbol id="i-dive" viewBox="0 0 24 24"><path d="M2 8c1.5 1.5 3 2 5 2 4 0 6-4 10-4 2 0 3.5.5 5 2"/><path d="M2 15c1.5 1.5 3 2 5 2 4 0 6-4 10-4 2 0 3.5.5 5 2"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-4 7-6 10-6 4 0 7 3 8 6-1 3-4 6-8 6-3 0-7-2-10-6z"/><path d="M21 12l1.5-2.5v5L21 12z"/><circle cx="7.5" cy="10.5" r=".5"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect height="13" rx="2" width="14" x="5" y="3"/><path d="M5 10h14"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/><path d="M8 21l1.5-5M16 21l-1.5-5M8 21h8"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20c-4 0-7-3-7-8 0-5 5-8 16-8-1 11-4 16-9 16z"/><path d="M5 19c3-5 7-9 12-12"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 8 9h3l-4 6h4v4h2v-4h4l-4-6h3l-4-6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M13 6v6l-3 2v6"/><path d="M13 12l3 3 1 5"/><path d="M13 8l-3 1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="4"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-sun-cloud" viewBox="0 0 24 24"><circle cx="18" cy="4.5" r="2.5"/><path d="M18 1v.5M21.5 4.5H21"/><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M5 19h13M7 22h9"/></symbol>
+  <symbol id="i-drizzle" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 18v1M12 20v1M16 18v1M10 21v1"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 17v3M12 17v3M16 17v3"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 17v.01M12 20v.01M16 17v.01M10 21v.01M14 18v.01"/></symbol>
+  <symbol id="i-thunder" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M13 12l-3 5h4l-3 5"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+</svg>
+
   <header>
     <div class="eyebrow">Family trip · 4–17 December 2026</div>
     <h1>Sri Lanka</h1>
@@ -1256,7 +1303,7 @@
         <h2 data-edit-id="itinerary-1">Day-by-day working itinerary</h2>
         <p class="sub" data-edit-id="itinerary-2-diy">Independent trip · organise each journey yourselves. Use trains, one-off rides and local guides at sights only when wanted or required for entry. The time blocks are planning windows, not a managed tour schedule.</p>
         <div class="stop" data-date="4" data-thread="dec-4">
-          <div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="4" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-4"></div>4 DEC · Together</div>
+          <div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="4" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-4"></div>4 DEC · Together</div>
           <h3 data-edit-id="dec-4-1">Athens → Mumbai</h3>
           <p class="sub" data-edit-id="dec-4-2">Supplied outbound flight · Overnight flight/transit</p>
           <div class="stop-map">
@@ -1278,7 +1325,7 @@
           </div>
         </div>
         <div class="stop" data-date="5" data-thread="dec-5">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="5" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-5"></div>5 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="5" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-5"></div>5 DEC · Together</div>
 <h3 data-edit-id="dec-5-1-arrival">Airport → Polonnaruwa → Sigiriya</h3>
 <p class="sub" data-edit-id="dec-5-2-arrival">Proposed activities · Overnight Sigiriya · arrival-day sightseeing</p><p class="warn" data-edit-id="palitha-confirmed-booking">Booked · Palitha Homestay, Sigiriya · 5–6 December 2026 · 1 night · Standard Triple Room · approximately €19.28 total, as supplied. Check-in/out times, payment and cancellation terms have not been provided.</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bandaranaike+International+Airport&amp;destination=Sigiriya&amp;waypoints=Polonnaruwa&amp;travelmode=driving" rel="noopener" target="_blank">Airport → Polonnaruwa → Sigiriya</a></div>
@@ -1341,7 +1388,7 @@
 </div>
 </div>
 <div class="stop" data-date="6" data-thread="dec-6">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="6" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-6"></div>6 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="6" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-6"></div>6 DEC · Together</div>
 <h3 data-edit-id="dec-6-1-arrival">Sigiriya → Kandy · Temple of the Tooth</h3>
 <p class="sub" data-edit-id="dec-6-2-arrival">Proposed activities · Overnight Kandy</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Sigiriya&amp;destination=Temple+of+the+Tooth+Kandy&amp;travelmode=driving" rel="noopener" target="_blank">Sigiriya → Kandy · allow 3–4 h with breaks</a></div>
@@ -1388,7 +1435,7 @@
 </div>
 </div>
 <div class="stop" data-date="7" data-thread="dec-7">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="7" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-7"></div>7 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="7" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-7"></div>7 DEC · Together</div>
 <h3 data-edit-id="dec-7-1-arrival">Kandy → tea estate → Nuwara Eliya</h3>
 <p class="sub" data-edit-id="dec-7-2-arrival">Proposed activities · Labookellie tea visit · Overnight Nuwara Eliya</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kandy&amp;destination=Nuwara+Eliya&amp;waypoints=Damro+Labookellie+Tea+Centre&amp;travelmode=driving" rel="noopener" target="_blank">Kandy → Labookellie → Nuwara Eliya</a></div>
@@ -1435,10 +1482,10 @@
 </div>
 </div>
 <div class="stop" data-date="8" data-thread="dec-8">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="8" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-8"></div>8 DEC · Together · Maria to confirm</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="8" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-8"></div>8 DEC · Together · Maria to confirm</div>
 <h3 data-edit-id="dec-8-1">Horton Plains · World’s End</h3>
 <p class="sub" data-edit-id="dec-8-2">Proposed activities · Overnight Nuwara Eliya</p>
-<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nuwara+Eliya&amp;destination=Horton+Plains+National+Park&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Nuwara Eliya → Horton Plains (1.5–2 h each way)</a><a href="#hiking">🥾
+<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nuwara+Eliya&amp;destination=Horton+Plains+National+Park&amp;travelmode=driving" rel="noopener" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-car"/></svg> Nuwara Eliya → Horton Plains (1.5–2 h each way)</a><a href="#hiking"><svg aria-hidden="true" class="icon"><use href="#i-mountain"/></svg>
               Horton Plains circuit (3–4 h)</a><a href="#plans">⇄ Alternatives</a></div>
 <div class="stop-media">
 <div class="stop-map">
@@ -1536,7 +1583,7 @@
 </div>
 </div>
 <div class="stop" data-date="9" data-thread="dec-9">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="9" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-9"></div>9 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="9" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-9"></div>9 DEC · Together</div>
 <h3>Ella and Nine Arch Bridge · shared mountain base</h3>
 <p class="sub">Overnight together: Haputale for Stage 13 or Ella for Ella Rock</p>
 <div class="travel-links"><a href="#hiking">Together: Ella, Nine Arch Bridge and selected mountain base</a></div>
@@ -1583,7 +1630,7 @@
 </div>
 </div>
 <div class="stop" data-date="10" data-thread="dec-10">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="10" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-10"></div>10 DEC · Shared mountain base</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="10" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-10"></div>10 DEC · Shared mountain base</div>
 <h3>One primary hike · same mountain base</h3>
 <p class="sub">No coast transfer or diving for Maria; stay in the selected mountain base</p>
 <div class="travel-links"><a href="#hiking">One primary hike from the shared mountain base</a></div>
@@ -1681,7 +1728,7 @@
 </div>
 </div>
 <div class="stop" data-date="11" data-thread="dec-11">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="11" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-11"></div>11 DEC · Together for safari</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="11" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-11"></div>11 DEC · Together for safari</div>
 <h3>Shared safari · Udawalawe overnight</h3>
 <p class="sub">Together from the mountains to Udawalawe · shared safari and overnight</p>
 <div class="travel-links"><a href="#practical">Together: mountains → Udawalawe safari</a></div>
@@ -1761,7 +1808,7 @@
 </div>
 </div>
 <div class="stop" data-date="12" data-thread="dec-12">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="12" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-12"></div>12 DEC · Separate journeys</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="12" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-12"></div>12 DEC · Separate journeys</div>
 <h3>Maria flies home · Apostolos transfers to the
             coast</h3>
 <p class="sub">Proposed
@@ -1872,7 +1919,7 @@
 </div>
 </div>
 <div class="stop" data-date="13" data-thread="dec-13">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="13" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-13"></div>13 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="13" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-13"></div>13 DEC · Apostolos</div>
 <h3 data-edit-id="diy-moved-13-0-diy">Unawatuna · afternoon diving</h3>
 <p class="sub" data-edit-id="diy-moved-13-1-diy">Independent day · choose a local dive centre directly</p>
 <div class="travel-links"><a href="#diving">Choose a local dive centre · nothing booked</a></div>
@@ -1949,10 +1996,10 @@
 </div>
 </div>
 <div class="stop" data-date="14" data-thread="dec-14">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="14" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-14"></div>14 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="14" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-14"></div>14 DEC · Apostolos</div>
 <h3 data-edit-id="diy-moved-14-0-diy">Galle Fort · explore independently</h3>
 <p class="sub" data-edit-id="diy-moved-14-1-diy">Walk the Fort yourself · optional local guide if wanted · return to Unawatuna</p>
-<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Unawatuna&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Unawatuna → Galle (15–30 min each way)</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Ahangama&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Ahangama → Galle (40–60 min each way)</a><a href="#practical">🚶 Galle
+<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Unawatuna&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-car"/></svg> Unawatuna → Galle (15–30 min each way)</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Ahangama&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-car"/></svg> Ahangama → Galle (40–60 min each way)</a><a href="#practical"><svg aria-hidden="true" class="icon"><use href="#i-walk"/></svg> Galle
               visit (3–5 h)</a><a href="#plans">⇄ Alternatives</a></div>
 <div class="stop-media">
 <div class="stop-map">
@@ -2031,7 +2078,7 @@
 </div>
 </div>
 <div class="stop" data-date="15" data-thread="dec-15">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="15" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-15"></div>15 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="15" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-15"></div>15 DEC · Apostolos</div>
 <h3 data-edit-id="diy-moved-15-0-diy">Sinharaja rainforest · Deniyaya/Pitadeniya side</h3>
 <p class="sub" data-edit-id="diy-moved-15-1-diy">Independent rainforest visit · overnight near the chosen forest entrance</p>
 <div class="travel-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sinharaja+Pitadeniya+Entrance" rel="noopener" target="_blank">Check the Pitadeniya access point</a></div>
@@ -2059,7 +2106,7 @@
 </div>
 </div>
 <div class="stop" data-date="16" data-thread="dec-16">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="16" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-16"></div>16 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="16" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-16"></div>16 DEC · Apostolos</div>
 <h3 data-edit-id="dec-16-1-diy">Sinharaja → Colombo → airport area</h3>
 <p class="sub" data-edit-id="dec-16-2-diy">Independent return journey · overnight near CMB before the 17 December flight</p>
 <div class="travel-links"><a href="#flights">17 December flight · airport target 16:00</a></div>
@@ -2099,10 +2146,10 @@
 </div>
 </div>
 <div class="stop" data-date="17" data-thread="dec-17">
-<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="17" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-17"></div>17 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="17" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-17"></div>17 DEC · Apostolos</div>
 <h3 data-edit-id="dec-17-1">Colombo → Delhi → Athens</h3>
 <p class="sub" data-edit-id="dec-17-2">Supplied return tickets · CMB 20:05 · Athens arrival 18 Dec 11:55</p>
-<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Negombo&amp;destination=Colombo+Bandaranaike+Airport&amp;travelmode=driving" rel="noopener" target="_blank">Accommodation → CMB (allow up to 90 min)</a><a href="#flights">✈ CMB → DEL
+<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Negombo&amp;destination=Colombo+Bandaranaike+Airport&amp;travelmode=driving" rel="noopener" target="_blank">Accommodation → CMB (allow up to 90 min)</a><a href="#flights"><svg aria-hidden="true" class="icon"><use href="#i-plane"/></svg> CMB → DEL
               → ATH · 17–18 Dec</a></div>
 <div class="stop-media">
 <div class="stop-map">
@@ -2760,40 +2807,40 @@
   </script>
   <script>
     const points = [
-      ['1 · CMB arrival', '5 Dec · together · immigration and transfer', 7.1804, 79.8841, '✈'],
-      ['2 · Sigiriya', 'Booked Palitha Homestay 5–6 Dec; fortress visit on the 6th before Kandy', 7.957, 80.7603, '🏛'],
-      ['3 · Dambulla', 'Not scheduled in the direct Polonnaruwa arrival route', 7.856, 80.649, '🏛'],
-      ['4 · Kandy', '6 Dec · Temple of the Tooth and Kandy overnight', 7.2936, 80.6413, '🏛'],
-      ['5 · Nuwara Eliya', '7–9 Dec · proposed overnight base; hotel unselected', 6.9497, 80.7891, '🛏'],
-      ['6 · Horton Plains', '8 Dec · shared hike pending · 3–4 hours', 6.802, 80.807, '🥾'],
-      ['7 · Ella', '9 Dec · shared bridge visit; 9–10 Dec shared base if Ella Rock is selected', 6.8667, 81.0466, '🥾'],
-      ['8 · Haputale', '9–10 Dec · shared base if Stage 13 is selected; hike on the 10th', 6.768, 80.958, '🥾'],
-      ['9 · Udawalawe', '11 Dec · shared safari and overnight for both travellers', 6.438, 80.889, '🐘'],
-      ['10 · Ahangama', 'Alternative coast area · not the scheduled base', 5.974, 80.363, '🛏'],
-      ['11 · Unawatuna', 'Apostolos: 12–14 Dec base, dives 13 Dec; Maria has no diving scheduled', 6.01, 80.249, '🤿'],
-      ['12 · Galle', '14 Dec · independent Fort visit · 3–5 hours', 6.0269, 80.217, '🏛'],
-      ['13 · Negombo', '16 Dec · proposed airport-area stay', 7.211, 79.835, '🛏'],
-      ['14 · CMB departure', 'Maria 12 Dec 20:05; Apostolos 17 Dec 20:05 · CMB target 16:00 for both', 7.1804, 79.8841, '✈'],
-      ['Required · Polonnaruwa', '5 Dec · required three-hour afternoon visit before Sigiriya overnight; driver must confirm arrival and access', 7.9403, 81.0188, '🏛'],
-      ['Optional · Colombo culture', '16 Dec · connection city only; no sightseeing stop planned', 6.91, 79.86, '🏛'],
-      ['Optional · Mirissa whale watching', 'Not included in the relaxed itinerary; no boat departure scheduled', 5.947, 80.451, '🐋'],
-      ['Ella Rock', 'Primary hike on 10 Dec if selected; both travellers use the same base', 6.8550355, 81.0523841, '🥾'],
-      ['St Catherine · Stage 13 finish', 'Point-to-point hike finish; arrange your own local pickup back to Haputale', 6.7960434, 81.0112718, '🥾']
+      ['1 · CMB arrival', '5 Dec · together · immigration and transfer', 7.1804, 79.8841, 'i-plane'],
+      ['2 · Sigiriya', 'Booked Palitha Homestay 5–6 Dec; fortress visit on the 6th before Kandy', 7.957, 80.7603, 'i-landmark'],
+      ['3 · Dambulla', 'Not scheduled in the direct Polonnaruwa arrival route', 7.856, 80.649, 'i-landmark'],
+      ['4 · Kandy', '6 Dec · Temple of the Tooth and Kandy overnight', 7.2936, 80.6413, 'i-landmark'],
+      ['5 · Nuwara Eliya', '7–9 Dec · proposed overnight base; hotel unselected', 6.9497, 80.7891, 'i-bed'],
+      ['6 · Horton Plains', '8 Dec · shared hike pending · 3–4 hours', 6.802, 80.807, 'i-mountain'],
+      ['7 · Ella', '9 Dec · shared bridge visit; 9–10 Dec shared base if Ella Rock is selected', 6.8667, 81.0466, 'i-mountain'],
+      ['8 · Haputale', '9–10 Dec · shared base if Stage 13 is selected; hike on the 10th', 6.768, 80.958, 'i-mountain'],
+      ['9 · Udawalawe', '11 Dec · shared safari and overnight for both travellers', 6.438, 80.889, 'i-paw'],
+      ['10 · Ahangama', 'Alternative coast area · not the scheduled base', 5.974, 80.363, 'i-bed'],
+      ['11 · Unawatuna', 'Apostolos: 12–14 Dec base, dives 13 Dec; Maria has no diving scheduled', 6.01, 80.249, 'i-dive'],
+      ['12 · Galle', '14 Dec · independent Fort visit · 3–5 hours', 6.0269, 80.217, 'i-landmark'],
+      ['13 · Negombo', '16 Dec · proposed airport-area stay', 7.211, 79.835, 'i-bed'],
+      ['14 · CMB departure', 'Maria 12 Dec 20:05; Apostolos 17 Dec 20:05 · CMB target 16:00 for both', 7.1804, 79.8841, 'i-plane'],
+      ['Required · Polonnaruwa', '5 Dec · required three-hour afternoon visit before Sigiriya overnight; driver must confirm arrival and access', 7.9403, 81.0188, 'i-landmark'],
+      ['Optional · Colombo culture', '16 Dec · connection city only; no sightseeing stop planned', 6.91, 79.86, 'i-landmark'],
+      ['Optional · Mirissa whale watching', 'Not included in the relaxed itinerary; no boat departure scheduled', 5.947, 80.451, 'i-fish'],
+      ['Ella Rock', 'Primary hike on 10 Dec if selected; both travellers use the same base', 6.8550355, 81.0523841, 'i-mountain'],
+      ['St Catherine · Stage 13 finish', 'Point-to-point hike finish; arrange your own local pickup back to Haputale', 6.7960434, 81.0112718, 'i-mountain']
     ];
     let mainMap, routeLayers;
     const dailyMaps = new Map();
     const routePoints = [...points,
-    ['Athens ATH', '4 Dec · 14:00 departure', 37.9364, 23.9445, '✈'],
-    ['Mumbai BOM', '5 Dec · 00:35 arrival', 19.0896, 72.8656, '✈'],
-    ['Hikkaduwa', 'Optional alternative dive area', 6.14, 80.10, '🤿'],
-      ['Nine Arch Bridge', '9 Dec · shared afternoon visit', 6.8769, 81.0608, '🏛'],
-      ['Nanu Oya station', '9 Dec · conditional shared train boarding', 6.9416, 80.7433, '🚆'],
-      ['Demodara station', '9 Dec · conditional train arrival after crossing Nine Arch Bridge', 6.9005, 81.0597, '🚆'],
-      ['Temple of the Tooth', '6 Dec · Kandy evening visit; confirm access', 7.2936, 80.6413, '🏛'],
-      ['Labookellie tea country', '7 Dec · tea-estate visit; confirm the stop locally', 7.0264, 80.7033, '🍃'],
-      ['Sinharaja · Deniyaya/Pitadeniya access area', '15 Dec · forest visit and overnight; use the actual gate/accommodation location for navigation', 6.366, 80.485, '🌳'],
-      ['Deniyaya', '16 Dec · onward Colombo transfer, recheck locally', 6.3424, 80.5583, '🚌'],
-      ['Matara', 'Possible change point for Deniyaya, check locally', 5.9484, 80.5353, '🚌']
+    ['Athens ATH', '4 Dec · 14:00 departure', 37.9364, 23.9445, 'i-plane'],
+    ['Mumbai BOM', '5 Dec · 00:35 arrival', 19.0896, 72.8656, 'i-plane'],
+    ['Hikkaduwa', 'Optional alternative dive area', 6.14, 80.10, 'i-dive'],
+      ['Nine Arch Bridge', '9 Dec · shared afternoon visit', 6.8769, 81.0608, 'i-landmark'],
+      ['Nanu Oya station', '9 Dec · conditional shared train boarding', 6.9416, 80.7433, 'i-train'],
+      ['Demodara station', '9 Dec · conditional train arrival after crossing Nine Arch Bridge', 6.9005, 81.0597, 'i-train'],
+      ['Temple of the Tooth', '6 Dec · Kandy evening visit; confirm access', 7.2936, 80.6413, 'i-landmark'],
+      ['Labookellie tea country', '7 Dec · tea-estate visit; confirm the stop locally', 7.0264, 80.7033, 'i-leaf'],
+      ['Sinharaja · Deniyaya/Pitadeniya access area', '15 Dec · forest visit and overnight; use the actual gate/accommodation location for navigation', 6.366, 80.485, 'i-tree'],
+      ['Deniyaya', '16 Dec · onward Colombo transfer, recheck locally', 6.3424, 80.5583, 'i-pin'],
+      ['Matara', 'Possible change point for Deniyaya, check locally', 5.9484, 80.5353, 'i-pin']
     ];
     const position = i => [routePoints[i][2], routePoints[i][3]];
     function dailyRoutes(day, hike, transport = 'road') {
@@ -2854,7 +2901,7 @@
       const tiles = () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', updateWhenIdle: true, keepBuffer: 1 });
       tiles().addTo(mainMap); routeLayers = L.layerGroup().addTo(mainMap);
       for (const point of [...points, routePoints[27]]) {
-        const marker = L.marker([point[2], point[3]], { icon: L.divIcon({ className: 'activity-marker', html: '<span style="background:white;border:1px solid #146c61;border-radius:50%;padding:4px">' + point[4] + '</span>', iconSize: [28, 28] }) }).addTo(mainMap);
+        const marker = L.marker([point[2], point[3]], { icon: L.divIcon({ className: 'activity-marker', html: '<span style="background:white;border:1px solid #146c61;border-radius:50%;padding:4px;line-height:0"><svg class="icon" style="width:14px;height:14px;display:block"><use href="#' + point[4] + '"/></svg></span>', iconSize: [28, 28] }) }).addTo(mainMap);
         const box = document.createElement('div'), heading = document.createElement('strong'), body = document.createElement('p'), a = document.createElement('a');
         heading.textContent = point[0]; body.textContent = point[1]; a.textContent = 'Navigation ↗'; a.target = '_blank'; a.rel = 'noopener';
         a.href = 'https://www.google.com/maps/search/?api=1&query=' + point[2] + ',' + point[3]; box.append(heading, body, a); marker.bindPopup(box);
@@ -3277,22 +3324,23 @@
     17: { name: 'Negombo', latitude: 7.211, longitude: 79.835, date: '2026-12-17' }
   };
   const describe = code => {
-    if (code === 0) return ['☀️', 'Clear'];
-    if (code === 1) return ['🌤️', 'Mostly clear'];
-    if (code === 2) return ['⛅', 'Partly cloudy'];
-    if (code === 3) return ['☁️', 'Overcast'];
-    if (code === 45 || code === 48) return ['🌫️', 'Fog'];
-    if (code >= 51 && code <= 57) return ['🌦️', 'Drizzle'];
-    if (code >= 61 && code <= 67) return ['🌧️', 'Rain'];
-    if (code >= 71 && code <= 77) return ['🌨️', 'Snow'];
-    if (code >= 80 && code <= 82) return ['🌧️', 'Showers'];
-    if (code === 85 || code === 86) return ['🌨️', 'Snow showers'];
-    if (code >= 95) return ['⛈️', 'Thunderstorm'];
-    return ['🌡️', 'Variable'];
+    if (code === 0) return ['i-sun', 'Clear'];
+    if (code === 1) return ['i-sun-cloud', 'Mostly clear'];
+    if (code === 2) return ['i-sun-cloud', 'Partly cloudy'];
+    if (code === 3) return ['i-cloud', 'Overcast'];
+    if (code === 45 || code === 48) return ['i-fog', 'Fog'];
+    if (code >= 51 && code <= 57) return ['i-drizzle', 'Drizzle'];
+    if (code >= 61 && code <= 67) return ['i-rain', 'Rain'];
+    if (code >= 71 && code <= 77) return ['i-snow', 'Snow'];
+    if (code >= 80 && code <= 82) return ['i-rain', 'Showers'];
+    if (code === 85 || code === 86) return ['i-snow', 'Snow showers'];
+    if (code >= 95) return ['i-thunder', 'Thunderstorm'];
+    return ['i-thermo', 'Variable'];
   };
+  const iconMarkup = id => '<svg aria-hidden="true" class="icon"><use href="#' + id + '"/></svg>';
   const slots = [['Morning', 5, 12], ['Midday', 12, 18], ['Evening', 18, 24]];
   const unavailable = (button, message) => {
-    button.querySelector('.weather-icon').textContent = '🗓️';
+    button.querySelector('.weather-icon').innerHTML = iconMarkup('i-calendar');
     button.querySelector('.weather-summary').textContent = message;
   };
   const render = (button, detail, config, data) => {
@@ -3301,7 +3349,7 @@
     const max = Math.round(daily.temperature_2m_max[0]);
     const min = Math.round(daily.temperature_2m_min[0]);
     const rain = daily.precipitation_probability_max[0];
-    button.querySelector('.weather-icon').textContent = icon;
+    button.querySelector('.weather-icon').innerHTML = iconMarkup(icon);
     button.querySelector('.weather-summary').textContent = label + ' · ' + max + '°/' + min + '°' + (rain == null ? '' : ' · rain ' + rain + '%');
     const parts = ['<p><strong>' + config.name + ' · ' + config.date.slice(8) + ' Dec</strong> · ' + label + ', high ' + max + '°, low ' + min + '°' + (rain == null ? '' : ', peak rain risk ' + rain + '%') + ', wind up ' + Math.round(daily.wind_speed_10m_max[0]) + ' km/h.</p><div class="weather-slots">'];
     for (const [name, from, to] of slots) {
@@ -3315,7 +3363,7 @@
       const rains = window.map(i => hourly.precipitation_probability[i]).filter(value => value != null);
       const [slotIcon, slotLabel] = describe(hourly.weather_code[window[0]]);
       const slotRain = rains.length ? Math.max(...rains) : null;
-      parts.push('<div class="weather-slot"><strong>' + slotIcon + ' ' + name + '</strong><p>' + slotLabel + ' · ' + Math.round(Math.min(...temps)) + '°–' + Math.round(Math.max(...temps)) + '°' + (slotRain == null ? '' : ' · rain ' + slotRain + '%') + '</p></div>');
+      parts.push('<div class="weather-slot"><strong><svg aria-hidden="true" class="icon"><use href="#' + slotIcon + '"/></svg> ' + name + '</strong><p>' + slotLabel + ' · ' + Math.round(Math.min(...temps)) + '°–' + Math.round(Math.max(...temps)) + '°' + (slotRain == null ? '' : ' · rain ' + slotRain + '%') + '</p></div>');
     }
     parts.push('</div>');
     detail.innerHTML = parts.join('');

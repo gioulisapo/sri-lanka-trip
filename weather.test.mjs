@@ -12,6 +12,9 @@ test('every itinerary day has a live weather control', () => {
   assert.match(html, /class="weather-toggle"/);
   assert.match(html, /\.weather-detail \{/);
   assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /<symbol id="i-sun"/);
+  assert.match(html, /<use href="#i-clock"\/><\/svg><\/span>/);
+  assert.ok(!/[☀🌤⛅☁🌫🌦🌧🌨⛈🌡⏳🗓]|[\u{1F000}-\u{1FAFF}]/u.test(html), 'Emoji icons remain');
 });
 
 function weatherNode(day) {
@@ -22,7 +25,7 @@ function weatherNode(day) {
     getAttribute() { return 'false'; },
     setAttribute(key,value) { this[key] = value; },
     querySelector(key) {
-      this.parts[key] ??= { textContent: '' };
+      this.parts[key] ??= { textContent: '', innerHTML: '' };
       return this.parts[key];
     }
   };
@@ -56,7 +59,7 @@ test('weather controls fetch the day and location forecast and expand with detai
   assert.ok(urls.some(url => url.includes('6.802') && url.includes('start_date=2026-12-08')), 'No Horton Plains fetch');
   assert.ok(urls.some(url => url.includes('7.211') && url.includes('start_date=2026-12-16')), 'No Negombo fetch');
   const button = buttons[5];
-  assert.equal(button.parts['.weather-icon'].textContent, '🌧️');
+  assert.match(button.parts['.weather-icon'].innerHTML, /#i-rain/);
   assert.match(button.parts['.weather-summary'].textContent, /Rain · 29°\/22° · rain 70%/);
   button.events.click();
   assert.equal(button['aria-expanded'], 'true');
@@ -77,6 +80,6 @@ test('forecast failures show a fallback without breaking the page', async () => 
   const fetch = () => Promise.resolve({ json: () => Promise.resolve({ error: true, reason: 'out of range' }) });
   runInNewContext(source, { document, fetch });
   await new Promise(resolve => setTimeout(resolve, 20));
-  assert.equal(button.parts['.weather-icon'].textContent, '🗓️');
+  assert.match(button.parts['.weather-icon'].innerHTML, /#i-calendar/);
   assert.match(button.parts['.weather-summary'].textContent, /Forecast available closer to the date/);
 });
