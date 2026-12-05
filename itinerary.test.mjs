@@ -186,14 +186,12 @@ test('arrival route visits Polonnaruwa before Sigiriya and restores Kandy temple
   assert.match(html,/If arrival or traffic delays/);
 });
 
-test('independent trip has official bus links and keeps one-off help where needed', async () => {
+test('independent trip keeps one-off help where needed without bus references', async () => {
   const html=await page();
   assert.match(html,/Independent trip/);
-  assert.match(html,/id="public-transport"/);
-  assert.match(html,/href="#public-transport"/);
-  for(const url of ['https://ntc.gov.lk/times/','https://sltb.eseat.lk/bus/schedule/search?','https://www.sprpta.lk/schedulebyrouteall.php?routenumber=350','https://www.sprpta.lk/schedulebyrouteall.php?routenumber=360']) assert.ok(html.includes(url),url);
-  assert.ok((html.match(/class="transport-alternatives"/g)||[]).length>=10);
-  assert.match(html,/No official local timetable verified/);
+  assert.ok(!html.includes('id="public-transport"'));
+  assert.ok(!html.includes('class="transport-alternatives"'));
+  assert.ok(!/SLTB|Bus timetable|bus stand/i.test(html));
   assert.ok(!html.includes('one shared driver for the mountain journey'));
   assert.ok(!html.includes('Keep the driver for luggage'));
   assert.match(html,/one-off driver for 5 December/);

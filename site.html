@@ -120,6 +120,78 @@
       letter-spacing: .05em
     }
 
+    .weather-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+      padding: 3px 10px;
+      background: #e7f4ef;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font: inherit;
+      font-size: 12px;
+      color: inherit;
+      cursor: pointer
+    }
+
+    .weather-toggle:hover {
+      background: #dcefe7
+    }
+
+    .icon {
+      width: 1em;
+      height: 1em;
+      vertical-align: -.125em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .weather-icon {
+      font-size: 15px;
+      line-height: 1
+    }
+
+    .weather-icon .icon {
+      width: 15px;
+      height: 15px
+    }
+
+      font-size: 15px;
+      line-height: 1
+    }
+
+    .weather-detail {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      background: #f4f9f7;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px
+    }
+
+    .weather-detail p {
+      margin: 2px 0
+    }
+
+    .weather-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    .weather-slot {
+      flex: 1 1 140px;
+      padding: 6px 8px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px
+    }
+
     .stop p {
       margin: 4px 0
     }
@@ -1145,6 +1217,33 @@
 </head>
 
 <body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M12 2 3 9h18l-9-7z"/><path d="M5 9v12M9.5 9v12M14.5 9v12M19 9v12"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9"/><path d="M2 16h20"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 2-3 7 9H2z"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="12" cy="15" r="3.5"/><circle cx="6" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="6" r="2"/></symbol>
+  <symbol id="i-dive" viewBox="0 0 24 24"><path d="M2 8c1.5 1.5 3 2 5 2 4 0 6-4 10-4 2 0 3.5.5 5 2"/><path d="M2 15c1.5 1.5 3 2 5 2 4 0 6-4 10-4 2 0 3.5.5 5 2"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-4 7-6 10-6 4 0 7 3 8 6-1 3-4 6-8 6-3 0-7-2-10-6z"/><path d="M21 12l1.5-2.5v5L21 12z"/><circle cx="7.5" cy="10.5" r=".5"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect height="13" rx="2" width="14" x="5" y="3"/><path d="M5 10h14"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/><path d="M8 21l1.5-5M16 21l-1.5-5M8 21h8"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20c-4 0-7-3-7-8 0-5 5-8 16-8-1 11-4 16-9 16z"/><path d="M5 19c3-5 7-9 12-12"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 8 9h3l-4 6h4v4h2v-4h4l-4-6h3l-4-6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M13 6v6l-3 2v6"/><path d="M13 12l3 3 1 5"/><path d="M13 8l-3 1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="4"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-sun-cloud" viewBox="0 0 24 24"><circle cx="18" cy="4.5" r="2.5"/><path d="M18 1v.5M21.5 4.5H21"/><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M5 19h13M7 22h9"/></symbol>
+  <symbol id="i-drizzle" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 18v1M12 20v1M16 18v1M10 21v1"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 17v3M12 17v3M16 17v3"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 17v.01M12 20v.01M16 17v.01M10 21v.01M14 18v.01"/></symbol>
+  <symbol id="i-thunder" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M13 12l-3 5h4l-3 5"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+</svg>
+
   <header>
     <div class="eyebrow">Family trip · 4–17 December 2026</div>
     <h1>Sri Lanka</h1>
@@ -1164,7 +1263,7 @@
 <li><a href="#history">History</a></li>
 <li><a href="#culture">Culture</a></li>
 <li><a href="#food">Food</a></li>
-<li><a href="#public-transport">Bus timetables</a></li></ul>
+</ul>
 </nav>
   </header>
   <div class="text-editor" hidden="" id="text-editor">
@@ -1202,9 +1301,9 @@
 </section>
       <section class="panel" data-thread="itinerary" id="itinerary">
         <h2 data-edit-id="itinerary-1">Day-by-day working itinerary</h2>
-        <p class="sub" data-edit-id="itinerary-2-diy">Independent trip · organise each journey yourselves. Use buses and trains where practical, one-off rides for tight days or access roads, and local guides at sights only when wanted or required for entry. The time blocks are planning windows, not official bus departures or a managed tour schedule. Expand each day’s public-transport note before choosing a service.</p>
+        <p class="sub" data-edit-id="itinerary-2-diy">Independent trip · organise each journey yourselves. Use trains, one-off rides and local guides at sights only when wanted or required for entry. The time blocks are planning windows, not a managed tour schedule.</p>
         <div class="stop" data-date="4" data-thread="dec-4">
-          <div class="date">4 DEC · Together</div>
+          <div class="date">4 DEC · Together</div><button aria-expanded="false" class="weather-toggle" data-weather-day="4" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-4"></div>
           <h3 data-edit-id="dec-4-1">Athens → Mumbai</h3>
           <p class="sub" data-edit-id="dec-4-2">Supplied outbound flight · Overnight flight/transit</p>
           <div class="stop-map">
@@ -1226,7 +1325,7 @@
           </div>
         </div>
         <div class="stop" data-date="5" data-thread="dec-5">
-<div class="date">5 DEC · Together</div>
+<div class="date">5 DEC · Together</div><button aria-expanded="false" class="weather-toggle" data-weather-day="5" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-5"></div>
 <h3 data-edit-id="dec-5-1-arrival">Airport → Polonnaruwa → Sigiriya</h3>
 <p class="sub" data-edit-id="dec-5-2-arrival">Proposed activities · Overnight Sigiriya · arrival-day sightseeing</p><p class="warn" data-edit-id="palitha-confirmed-booking">Booked · Palitha Homestay, Sigiriya · 5–6 December 2026 · 1 night · Standard Triple Room · approximately €19.28 total, as supplied. Check-in/out times, payment and cancellation terms have not been provided.</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bandaranaike+International+Airport&amp;destination=Sigiriya&amp;waypoints=Polonnaruwa&amp;travelmode=driving" rel="noopener" target="_blank">Airport → Polonnaruwa → Sigiriya</a></div>
@@ -1244,6 +1343,12 @@
 </figure>
 <figure><a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank"><img alt="Sigiriya Lion Gate" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Sigiriya_rock_fortress.jpg/500px-Sigiriya_rock_fortress.jpg" width="500"/></a>
 <figcaption>Sigiriya Lion Gate · <a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:LK-polonnaruwa-gal-vihara-01.jpg" rel="noopener" target="_blank"><img alt="Gal Vihara, Polonnaruwa" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/LK-polonnaruwa-gal-vihara-01.jpg/500px-LK-polonnaruwa-gal-vihara-01.jpg" width="500"/></a>
+<figcaption>Gal Vihara, Polonnaruwa · <a href="https://commons.wikimedia.org/wiki/File:LK-polonnaruwa-gal-vihara-01.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank"><img alt="Sigiriya fortress and gardens" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sigiriya_rock_fortress.jpg/500px-Sigiriya_rock_fortress.jpg" width="500"/></a>
+<figcaption>Sigiriya fortress and gardens · <a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
@@ -1268,7 +1373,7 @@
 <p data-edit-id="dec-5-10">Arrive at CMB at 08:10 local time. Keep today free of strenuous climbs
                       after the overnight journey.</p>
 </div>
-</li><li><span class="time-range"><time datetime="08:10">08:10</time>–<time datetime="09:30">09:30</time></span><div><strong data-edit-id="arrival-5-0-title">Immigration, bags and pre-arranged driver</strong><p data-edit-id="arrival-5-0-body">09:30 departure is a target, not a guarantee. Keep airport tasks brief and agree the onward plan with the driver once flight, baggage and traffic conditions are known. Do not skip required formalities.</p></div></li><li><span class="time-range"><time datetime="09:30">09:30</time>–<time datetime="14:30">14:30</time></span><div><strong data-edit-id="arrival-5-1-title">Airport → Polonnaruwa · direct private transfer</strong><p data-edit-id="arrival-5-1-body">Budget about five hours for the road journey and a brief food/comfort stop, subject to the driver’s actual route. Published transfer estimates vary around 4–5.5 hours. Carry food and avoid Dambulla or other sightseeing detours.</p></div></li><li><span class="time-range"><time datetime="14:30">14:30</time>–<time datetime="17:30">17:30</time></span><div data-place-photo="polonnaruwa"><strong data-edit-id="arrival-5-2-title">Polonnaruwa · core-site visit</strong><p data-edit-id="arrival-5-2-body">Keep three hours for the Sacred Quadrangle, Gal Vihara and selected palace ruins, using the driver between monuments. The driver must confirm tickets, last entry and enough monument access for this full window before committing. This visit is required; do not replace it with a rushed photo stop.</p></div></li><li><span class="time-range"><time datetime="17:30">17:30</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="arrival-5-3-title">Polonnaruwa → Sigiriya</strong><p data-edit-id="arrival-5-3-body">Allow 1.5–2 hours for the onward drive. This is a long arrival day after overnight flights, with an evening hotel arrival. Keep the driver for the entire day and confirm luggage arrangements.</p></div></li><li><span class="time-range"><time datetime="19:30">19:30</time>–<time datetime="20:30">20:30</time></span><div><strong data-edit-id="arrival-5-4-title">Check in and dinner in Sigiriya</strong><p data-edit-id="arrival-5-4-body-diy">Booked first night: Palitha Homestay in Sigiriya, 5–6 December 2026, Standard Triple Room, approximately €19.28 total. Share the address from your confirmation with the one-off driver and notify the homestay if the arrival will be late.</p></div></li></ol></div></div><details class="transport-alternatives" id="transport-dec-5"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-5">Keep the one-off car for the chosen arrival-day route. A public alternative is airport bus 187 → Colombo, then a Kaduruwela/Polonnaruwa bus and local transport to the ruins and Sigiriya. It is not compatible with the full 14:30–17:30 visit on the official services found: the SLTB search showed a Colombo 12:15 departure reaching Kaduruwela at 19:00. Do not substitute buses while keeping the car timetable.</p><ul><li><a href="https://www.airport.lk/passenger_guide/getting_arround/luxury_bus_service" rel="noopener" target="_blank">Official airport bus 187 information</a></li><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=39&amp;to=481&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Colombo → Kaduruwela</a></li></ul></details>
+</li><li><span class="time-range"><time datetime="08:10">08:10</time>–<time datetime="09:30">09:30</time></span><div><strong data-edit-id="arrival-5-0-title">Immigration, bags and pre-arranged driver</strong><p data-edit-id="arrival-5-0-body">09:30 departure is a target, not a guarantee. Keep airport tasks brief and agree the onward plan with the driver once flight, baggage and traffic conditions are known. Do not skip required formalities.</p></div></li><li><span class="time-range"><time datetime="09:30">09:30</time>–<time datetime="14:30">14:30</time></span><div><strong data-edit-id="arrival-5-1-title">Airport → Polonnaruwa · direct private transfer</strong><p data-edit-id="arrival-5-1-body">Budget about five hours for the road journey and a brief food/comfort stop, subject to the driver’s actual route. Published transfer estimates vary around 4–5.5 hours. Carry food and avoid Dambulla or other sightseeing detours.</p></div></li><li><span class="time-range"><time datetime="14:30">14:30</time>–<time datetime="17:30">17:30</time></span><div data-place-photo="polonnaruwa"><strong data-edit-id="arrival-5-2-title">Polonnaruwa · core-site visit</strong><p data-edit-id="arrival-5-2-body">Keep three hours for the Sacred Quadrangle, Gal Vihara and selected palace ruins, using the driver between monuments. The driver must confirm tickets, last entry and enough monument access for this full window before committing. This visit is required; do not replace it with a rushed photo stop.</p></div></li><li><span class="time-range"><time datetime="17:30">17:30</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="arrival-5-3-title">Polonnaruwa → Sigiriya</strong><p data-edit-id="arrival-5-3-body">Allow 1.5–2 hours for the onward drive. This is a long arrival day after overnight flights, with an evening hotel arrival. Keep the driver for the entire day and confirm luggage arrangements.</p></div></li><li><span class="time-range"><time datetime="19:30">19:30</time>–<time datetime="20:30">20:30</time></span><div><strong data-edit-id="arrival-5-4-title">Check in and dinner in Sigiriya</strong><p data-edit-id="arrival-5-4-body-diy">Booked first night: Palitha Homestay in Sigiriya, 5–6 December 2026, Standard Triple Room, approximately €19.28 total. Share the address from your confirmation with the one-off driver and notify the homestay if the arrival will be late.</p></div></li></ol></div></div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-5-21-arrival">Polonnaruwa on arrival day</strong>
@@ -1283,7 +1388,7 @@
 </div>
 </div>
 <div class="stop" data-date="6" data-thread="dec-6">
-<div class="date">6 DEC · Together</div>
+<div class="date">6 DEC · Together</div><button aria-expanded="false" class="weather-toggle" data-weather-day="6" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-6"></div>
 <h3 data-edit-id="dec-6-1-arrival">Sigiriya → Kandy · Temple of the Tooth</h3>
 <p class="sub" data-edit-id="dec-6-2-arrival">Proposed activities · Overnight Kandy</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Sigiriya&amp;destination=Temple+of+the+Tooth+Kandy&amp;travelmode=driving" rel="noopener" target="_blank">Sigiriya → Kandy · allow 3–4 h with breaks</a></div>
@@ -1302,6 +1407,12 @@
 <figure><a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank"><img alt="Sigiriya Lion Gate" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Sigiriya_rock_fortress.jpg/500px-Sigiriya_rock_fortress.jpg" width="500"/></a>
 <figcaption>Sigiriya Lion Gate · <a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank"><img alt="Sigiriya fortress and gardens" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sigiriya_rock_fortress.jpg/500px-Sigiriya_rock_fortress.jpg" width="500"/></a>
+<figcaption>Sigiriya fortress and gardens · <a href="https://commons.wikimedia.org/wiki/File:Sigiriya_rock_fortress.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg" rel="noopener" target="_blank"><img alt="Temple of the Tooth, Kandy" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg/500px-SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg" width="500"/></a>
+<figcaption>Temple of the Tooth, Kandy · <a href="https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img34_Sacred_Tooth_Temple.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
 <div class="photo-dots"></div><button aria-label="Previous photo" data-step="-1" type="button">←</button><button aria-label="Next photo" data-step="1" type="button">→</button>
@@ -1310,7 +1421,7 @@
 </div>
 <div class="day-schedule" data-schedule-day="6">
 <h4 data-edit-id="dec-6-3">Proposed day breakdown</h4><p class="sub" data-edit-id="transport-window-6">Public-transport connections can take longer than the road windows below. Check the official links and local departure before using this schedule; one-off rides remain an option where needed.</p>
-<div class="schedule-track"><h5 data-edit-id="arrival-6-track">Together · Sigiriya and Kandy’s Temple of the Tooth</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="arrival-6-0-title">Breakfast and checkout preparations</strong><p data-edit-id="arrival-6-0-body-diy">Have breakfast at Palitha Homestay and ask about storing your bags during the fortress visit. Collect them before the onward bus, or keep them in a one-off car if you choose one.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="12:00">12:00</time></span><div data-place-photo="sigiriya"><strong data-edit-id="dec-6-7">Sigiriya fortress and gardens</strong><p data-edit-id="arrival-6-1-body">Keep three hours for the gardens, lion-paw gateway and summit. Take shade and water breaks; do not rush the climb. Polonnaruwa is planned for yesterday.</p></div></li><li><span class="time-range"><time datetime="12:00">12:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="arrival-6-2-title">Lunch and checkout</strong><p data-edit-id="arrival-6-2-body">Eat near Sigiriya and collect your luggage. Travel onward to Kandy rather than returning to Polonnaruwa.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="17:00">17:00</time></span><div><strong data-edit-id="arrival-6-3-title">Sigiriya → Kandy</strong><p data-edit-id="arrival-6-3-body-diy">Travel via Dambulla by local buses, or hire a one-off car if needed for the evening temple window. The block is a road-planning allowance, not a verified afternoon bus departure. Check the bus alternative below before committing to the timing.</p></div></li><li><span class="time-range"><time datetime="17:00">17:00</time>–<time datetime="17:30">17:30</time></span><div><strong data-edit-id="arrival-6-4-title">Check in at the Kandy accommodation</strong><p data-edit-id="arrival-6-4-body">Overnight Kandy, replacing the second Sigiriya night. Leave large bags at the hotel and prepare respectful temple clothing.</p></div></li><li><span class="time-range"><time datetime="17:30">17:30</time>–<time datetime="19:00">19:00</time></span><div data-place-photo="temple"><strong data-edit-id="arrival-6-5-title">Temple of the Tooth · Kandy</strong><p data-edit-id="arrival-6-5-body">Allow time for local transfers, security, footwear storage and the temple visit. The temple publishes daily opening until 20:00 and an evening service from 18:30; access, queues and the service timing must be reconfirmed. Cover shoulders and knees.</p></div></li><li><span class="time-range"><time datetime="19:00">19:00</time>–<time datetime="20:00">20:00</time></span><div><strong data-edit-id="arrival-6-6-title">Dinner in Kandy</strong><p data-edit-id="arrival-6-6-body">Eat near the accommodation and rest. Tomorrow continues through tea country to Nuwara Eliya, with breakfast at 08:00.</p></div></li></ol></div></div><details class="transport-alternatives" id="transport-dec-6"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-6">Route to check: Sigiriya → Dambulla by local bus, then Dambulla → Kandy; use a short tuk-tuk where necessary. The official SLTB search currently lists early Dambulla–Kandy services only, not an afternoon service fitting the fortress visit. No official local timetable verified for Sigiriya–Dambulla. Ask at the bus stand before leaving; a one-off car remains an option if the temple window cannot otherwise fit.</p><ul><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=172&amp;to=15&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Dambulla → Kandy</a></li><li><a href="https://tsa.cp.gov.lk/bus-routes.php" rel="noopener" target="_blank">CPTSA official route information · not a verified local timetable</a></li><li><a href="https://ntc.gov.lk/times/" rel="noopener" target="_blank">NTC official inter-provincial search</a></li></ul></details>
+<div class="schedule-track"><h5 data-edit-id="arrival-6-track">Together · Sigiriya and Kandy’s Temple of the Tooth</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="arrival-6-0-title">Breakfast and checkout preparations</strong><p data-edit-id="arrival-6-0-body-diy">Have breakfast at Palitha Homestay and ask about storing your bags during the fortress visit. Collect them before the onward journey, or keep them in a one-off car if you choose one.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="12:00">12:00</time></span><div data-place-photo="sigiriya"><strong data-edit-id="dec-6-7">Sigiriya fortress and gardens</strong><p data-edit-id="arrival-6-1-body">Keep three hours for the gardens, lion-paw gateway and summit. Take shade and water breaks; do not rush the climb. Polonnaruwa is planned for yesterday.</p></div></li><li><span class="time-range"><time datetime="12:00">12:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="arrival-6-2-title">Lunch and checkout</strong><p data-edit-id="arrival-6-2-body">Eat near Sigiriya and collect your luggage. Travel onward to Kandy rather than returning to Polonnaruwa.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="17:00">17:00</time></span><div><strong data-edit-id="arrival-6-3-title">Sigiriya → Kandy</strong><p data-edit-id="arrival-6-3-body-diy">Travel via Dambulla, hiring a one-off car if needed for the evening temple window. The block is a road-planning allowance, not a verified departure.</p></div></li><li><span class="time-range"><time datetime="17:00">17:00</time>–<time datetime="17:30">17:30</time></span><div><strong data-edit-id="arrival-6-4-title">Check in at the Kandy accommodation</strong><p data-edit-id="arrival-6-4-body">Overnight in Kandy. Leave large bags at the hotel and prepare respectful temple clothing.</p></div></li><li><span class="time-range"><time datetime="17:30">17:30</time>–<time datetime="19:00">19:00</time></span><div data-place-photo="temple"><strong data-edit-id="arrival-6-5-title">Temple of the Tooth · Kandy</strong><p data-edit-id="arrival-6-5-body">Allow time for local transfers, security, footwear storage and the temple visit. The temple publishes daily opening until 20:00 and an evening service from 18:30; access, queues and the service timing must be reconfirmed. Cover shoulders and knees.</p></div></li><li><span class="time-range"><time datetime="19:00">19:00</time>–<time datetime="20:00">20:00</time></span><div><strong data-edit-id="arrival-6-6-title">Dinner in Kandy</strong><p data-edit-id="arrival-6-6-body">Eat near the accommodation and rest. Tomorrow continues through tea country to Nuwara Eliya, with breakfast at 08:00.</p></div></li></ol></div></div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-6-19-arrival">Sigiriya in the morning, temple in the evening</strong>
@@ -1324,7 +1435,7 @@
 </div>
 </div>
 <div class="stop" data-date="7" data-thread="dec-7">
-<div class="date">7 DEC · Together</div>
+<div class="date">7 DEC · Together</div><button aria-expanded="false" class="weather-toggle" data-weather-day="7" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-7"></div>
 <h3 data-edit-id="dec-7-1-arrival">Kandy → tea estate → Nuwara Eliya</h3>
 <p class="sub" data-edit-id="dec-7-2-arrival">Proposed activities · Labookellie tea visit · Overnight Nuwara Eliya</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kandy&amp;destination=Nuwara+Eliya&amp;waypoints=Damro+Labookellie+Tea+Centre&amp;travelmode=driving" rel="noopener" target="_blank">Kandy → Labookellie → Nuwara Eliya</a></div>
@@ -1343,6 +1454,12 @@
 <figure><a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank"><img alt="Gregory Lake" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Gregory_lake_in_nuwara_eliya.jpg/500px-Gregory_lake_in_nuwara_eliya.jpg" width="500"/></a>
 <figcaption>Gregory Lake · <a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Labookellie_tea_plantation,_Sri_Lanka.jpg" rel="noopener" target="_blank"><img alt="Labookellie tea estate" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Labookellie_tea_plantation%2C_Sri_Lanka.jpg/500px-Labookellie_tea_plantation%2C_Sri_Lanka.jpg" width="500"/></a>
+<figcaption>Labookellie tea estate · <a href="https://commons.wikimedia.org/wiki/File:Labookellie_tea_plantation,_Sri_Lanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank"><img alt="Gregory Lake, Nuwara Eliya" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Gregory_lake_in_nuwara_eliya.jpg/500px-Gregory_lake_in_nuwara_eliya.jpg" width="500"/></a>
+<figcaption>Gregory Lake, Nuwara Eliya · <a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
 <div class="photo-dots"></div><button aria-label="Previous photo" data-step="-1" type="button">←</button><button aria-label="Next photo" data-step="1" type="button">→</button>
@@ -1351,7 +1468,7 @@
 </div>
 <div class="day-schedule" data-schedule-day="7">
 <h4 data-edit-id="dec-7-3">Proposed day breakdown</h4><p class="sub" data-edit-id="transport-window-7">Public-transport connections can take longer than the road windows below. Check the official links and local departure before using this schedule; one-off rides remain an option where needed.</p>
-<div class="schedule-track"><h5 data-edit-id="arrival-7-track">Together · tea country and Nuwara Eliya</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="arrival-7-0-title">Breakfast and checkout in Kandy</strong><p data-edit-id="arrival-7-0-body">Have a normal breakfast before the highland drive. The temple visit is planned for yesterday evening.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="12:00">12:00</time></span><div><strong data-edit-id="arrival-7-1-title">Kandy → Labookellie tea country</strong><p data-edit-id="arrival-7-1-body-diy">Take a bus toward Nuwara Eliya only after confirming it goes via Ramboda and will stop for Labookellie, or use a one-off ride for the estate stop. No 09:00 public-bus departure was verified; use the official links and ask at Kandy bus stand.</p></div></li><li><span class="time-range"><time datetime="12:00">12:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="arrival-7-2-title">Lunch near the tea estate</strong><p data-edit-id="arrival-7-2-body-diy">Choose lunch locally near the tea centre. Keep your own luggage with you or arrange storage directly; no vehicle or guide is waiting unless you have hired one.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="14:30">14:30</time></span><div data-place-photo="tea"><strong data-edit-id="arrival-7-3-title">Labookellie tea estate · factory and tasting</strong><p data-edit-id="arrival-7-3-body-diy">Visit Damro Labookellie Tea Centre directly for tea country, tasting and a factory tour if operating. Ask on arrival about current tour times and production. No tour company or pre-booked guide is assumed.</p></div></li><li><span class="time-range"><time datetime="14:30">14:30</time>–<time datetime="16:00">16:00</time></span><div><strong data-edit-id="arrival-7-4-title">Continue to Nuwara Eliya and check in</strong><p data-edit-id="arrival-7-4-body-diy">Continue by a suitable local bus or a one-off tuk-tuk/taxi to Nuwara Eliya, with bags. The arrival window must be adjusted to the service you actually find; stay here for 7–8 December.</p></div></li><li><span class="time-range"><time datetime="16:00">16:00</time>–<time datetime="18:00">18:00</time></span><div><strong data-edit-id="arrival-7-5-title">Rest before Horton Plains</strong><p data-edit-id="arrival-7-5-body">Keep the late afternoon free. Confirm tomorrow’s route, weather, packed breakfast and pickup.</p></div></li><li><span class="time-range"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="arrival-7-6-title">Dinner and early night</strong><p data-edit-id="arrival-7-6-body">Eat near the accommodation. Horton Plains remains on 8 December, the planned early-start exception.</p></div></li></ol></div></div><details class="transport-alternatives" id="transport-dec-7"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-7">Route to check: Kandy → Nuwara Eliya via Ramboda, asking whether the bus stops at Labookellie. Keep your luggage with you. The official SLTB search returned a 06:30–12:35 service; that does not fit the normal 08:00 breakfast. Other daytime services and the estate drop-off were not verified. Ask at Kandy bus stand, or choose a one-off ride for the estate visit rather than assuming a 09:00 bus.</p><ul><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=15&amp;to=35&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Kandy → Nuwara Eliya</a></li><li><a href="https://tsa.cp.gov.lk/bus-routes.php" rel="noopener" target="_blank">CPTSA official route information</a></li></ul></details>
+<div class="schedule-track"><h5 data-edit-id="arrival-7-track">Together · tea country and Nuwara Eliya</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="arrival-7-0-title">Breakfast and checkout in Kandy</strong><p data-edit-id="arrival-7-0-body">Have a normal breakfast before the highland drive. The temple visit is planned for yesterday evening.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="12:00">12:00</time></span><div><strong data-edit-id="arrival-7-1-title">Kandy → Labookellie tea country</strong><p data-edit-id="arrival-7-1-body-diy">Use a one-off ride for the estate stop, confirming it goes via Ramboda and will stop at Labookellie.</p></div></li><li><span class="time-range"><time datetime="12:00">12:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="arrival-7-2-title">Lunch near the tea estate</strong><p data-edit-id="arrival-7-2-body-diy">Choose lunch locally near the tea centre. Keep your own luggage with you or arrange storage directly; no vehicle or guide is waiting unless you have hired one.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="14:30">14:30</time></span><div data-place-photo="tea"><strong data-edit-id="arrival-7-3-title">Labookellie tea estate · factory and tasting</strong><p data-edit-id="arrival-7-3-body-diy">Visit Damro Labookellie Tea Centre directly for tea country, tasting and a factory tour if operating. Ask on arrival about current tour times and production. No tour company or pre-booked guide is assumed.</p></div></li><li><span class="time-range"><time datetime="14:30">14:30</time>–<time datetime="16:00">16:00</time></span><div><strong data-edit-id="arrival-7-4-title">Continue to Nuwara Eliya and check in</strong><p data-edit-id="arrival-7-4-body-diy">Continue by a one-off tuk-tuk/taxi to Nuwara Eliya, with bags. The arrival window must be adjusted to the service you actually find; stay here for 7–8 December.</p></div></li><li><span class="time-range"><time datetime="16:00">16:00</time>–<time datetime="18:00">18:00</time></span><div><strong data-edit-id="arrival-7-5-title">Rest before Horton Plains</strong><p data-edit-id="arrival-7-5-body">Keep the late afternoon free. Confirm tomorrow’s route, weather, packed breakfast and pickup.</p></div></li><li><span class="time-range"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="arrival-7-6-title">Dinner and early night</strong><p data-edit-id="arrival-7-6-body">Eat near the accommodation. Horton Plains remains on 8 December, the planned early-start exception.</p></div></li></ol></div></div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-7-15-arrival">Tea-estate visit restored</strong>
@@ -1365,10 +1482,10 @@
 </div>
 </div>
 <div class="stop" data-date="8" data-thread="dec-8">
-<div class="date">8 DEC · Together · Maria to confirm</div>
+<div class="date">8 DEC · Together · Maria to confirm</div><button aria-expanded="false" class="weather-toggle" data-weather-day="8" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-8"></div>
 <h3 data-edit-id="dec-8-1">Horton Plains · World’s End</h3>
 <p class="sub" data-edit-id="dec-8-2">Proposed activities · Overnight Nuwara Eliya</p>
-<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nuwara+Eliya&amp;destination=Horton+Plains+National+Park&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Nuwara Eliya → Horton Plains (1.5–2 h each way)</a><a href="#hiking">🥾
+<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nuwara+Eliya&amp;destination=Horton+Plains+National+Park&amp;travelmode=driving" rel="noopener" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-car"/></svg> Nuwara Eliya → Horton Plains (1.5–2 h each way)</a><a href="#hiking"><svg aria-hidden="true" class="icon"><use href="#i-mountain"/></svg>
               Horton Plains circuit (3–4 h)</a><a href="#plans">⇄ Alternatives</a></div>
 <div class="stop-media">
 <div class="stop-map">
@@ -1384,6 +1501,12 @@
 </figure>
 <figure><a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank"><img alt="Gregory Lake" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Gregory_lake_in_nuwara_eliya.jpg/500px-Gregory_lake_in_nuwara_eliya.jpg" width="500"/></a>
 <figcaption>Gregory Lake · <a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:World%27s_End,_Horton_Plains_National_Park,_Sri_Lanka.jpg" rel="noopener" target="_blank"><img alt="World’s End, Horton Plains" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/World%27s_End%2C_Horton_Plains_National_Park%2C_Sri_Lanka.jpg/500px-World%27s_End%2C_Horton_Plains_National_Park%2C_Sri_Lanka.jpg" width="500"/></a>
+<figcaption>World’s End, Horton Plains · <a href="https://commons.wikimedia.org/wiki/File:World%27s_End,_Horton_Plains_National_Park,_Sri_Lanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank"><img alt="Gregory Lake, Nuwara Eliya" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Gregory_lake_in_nuwara_eliya.jpg/500px-Gregory_lake_in_nuwara_eliya.jpg" width="500"/></a>
+<figcaption>Gregory Lake, Nuwara Eliya · <a href="https://commons.wikimedia.org/wiki/File:Gregory_lake_in_nuwara_eliya.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
@@ -1441,7 +1564,7 @@
 </li>
 </ol>
 </div>
-</div><details class="transport-alternatives" id="transport-dec-8"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-8">No official public-bus timetable to the Horton Plains visitor entrance was verified. Do not plan a town bus as a timed park transfer. Ask locally about a shared early ride or hire a car/tuk-tuk for this return journey only; check the entry rules and arrange any local help directly.</p><ul><li><a href="https://tourism.cp.gov.lk/en/horton-plains" rel="noopener" target="_blank">Official Horton Plains visitor information</a></li><li><a href="https://tsa.cp.gov.lk/bus-routes.php" rel="noopener" target="_blank">CPTSA official route information</a></li></ul></details>
+</div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-8-19">Walk the cloud-forest circuit</strong>
@@ -1460,7 +1583,7 @@
 </div>
 </div>
 <div class="stop" data-date="9" data-thread="dec-9">
-<div class="date">9 DEC · Together</div>
+<div class="date">9 DEC · Together</div><button aria-expanded="false" class="weather-toggle" data-weather-day="9" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-9"></div>
 <h3>Ella and Nine Arch Bridge · shared mountain base</h3>
 <p class="sub">Overnight together: Haputale for Stage 13 or Ella for Ella Rock</p>
 <div class="travel-links"><a href="#hiking">Together: Ella, Nine Arch Bridge and selected mountain base</a></div>
@@ -1479,6 +1602,12 @@
 <figure><a href="https://commons.wikimedia.org/wiki/File:Ella_Rock%2C_Srilanka.jpg" rel="noopener" target="_blank"><img alt="Ella Rock" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Ella_Rock%2C_Srilanka.jpg/500px-Ella_Rock%2C_Srilanka.jpg" width="500"/></a>
 <figcaption>Ella Rock · <a href="https://commons.wikimedia.org/wiki/File:Ella_Rock%2C_Srilanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Ella_Rock,_Srilanka.jpg" rel="noopener" target="_blank"><img alt="Ella Rock" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Ella_Rock%2C_Srilanka.jpg/500px-Ella_Rock%2C_Srilanka.jpg" width="500"/></a>
+<figcaption>Ella Rock · <a href="https://commons.wikimedia.org/wiki/File:Ella_Rock,_Srilanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Little_Adam%27s_peak%2CElla%2CSrilanka.jpg" rel="noopener" target="_blank"><img alt="Little Adam’s Peak · Sanduni Dissanayake" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Little_Adam%27s_peak%2CElla%2CSrilanka.jpg/500px-Little_Adam%27s_peak%2CElla%2CSrilanka.jpg" width="500"/></a>
+<figcaption>Little Adam’s Peak · Sanduni Dissanayake · <a href="https://commons.wikimedia.org/wiki/File:Little_Adam%27s_peak%2CElla%2CSrilanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
 <div class="photo-dots"></div><button aria-label="Previous photo" data-step="-1" type="button">←</button><button aria-label="Next photo" data-step="1" type="button">→</button>
@@ -1487,7 +1616,7 @@
 </div>
 <div class="day-schedule" data-schedule-day="9">
 <h4 data-edit-id="dec-9-1">Proposed day breakdown</h4><p class="sub" data-edit-id="transport-window-9">Public-transport connections can take longer than the road windows below. Check the official links and local departure before using this schedule; one-off rides remain an option where needed.</p>
-<div class="schedule-track" data-transport="road"><h5>Together · Ella, Nine Arch Bridge and the selected hiking base</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="dec-9-shared-0-title">Breakfast and checkout</strong><p data-edit-id="dec-9-shared-0-body-diy">Travel together from Nuwara Eliya. Carry your luggage and choose the train or road connections below; hire only the local rides you need.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="dec-9-shared-1-title">Shared transfer to Ella</strong><p data-edit-id="dec-9-shared-1-body">Use a private road transfer with a comfort break. A train is optional only if its verified timing preserves the bridge visit and daylight arrival at the selected base.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="14:00">14:00</time></span><div><strong data-edit-id="dec-9-shared-2-title">Lunch in Ella</strong><p data-edit-id="dec-9-shared-2-body">Eat before the bridge visit. If staying in Ella, drop luggage at the accommodation; otherwise keep it with the driver.</p></div></li><li><span class="time-range"><time datetime="14:00">14:00</time>–<time datetime="16:00">16:00</time></span><div data-place-photo="bridge"><strong data-edit-id="dec-9-shared-3-title">Nine Arch Bridge · together</strong><p data-edit-id="dec-9-shared-3-body-diy">Both Maria and Apostolos visit the bridge viewpoints. Arrange road access and a short locally checked walk, keeping off active railway tracks. A passing train is not guaranteed.</p></div></li><li><span class="time-range"><time datetime="16:00">16:00</time>–<time datetime="18:00">18:00</time></span><div><strong data-edit-id="dec-9-shared-4-title">Check in at the selected hiking base</strong><p data-edit-id="dec-9-shared-4-body">Ella Rock: stay in Ella. Stage 13: continue together to Haputale and check in there. Allow up to two hours for the onward drive, traffic and check-in; confirm with the driver.</p></div></li><li><span class="time-range"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="dec-9-shared-5-title">Dinner and organise tomorrow’s hike</strong><p data-edit-id="dec-9-shared-5-body-diy">Check the route and any local help you want, route, packed lunch and finish pickup. Maria stays at the same mountain base; there is no separate coast transfer.</p></div></li></ol></div><div class="schedule-track" data-transport="train"><h5>Together · scenic train and Nine Arch Bridge · conditional</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="dec-9-shared-0-title-train">Breakfast and transfer to Nanu Oya station</strong><p data-edit-id="dec-9-shared-0-body-train">Have breakfast at 08:00. The driver must confirm station pickup and check-in against the actual train departure. If the service cannot fit this start, use the road option rather than rushing.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="14:00">14:00</time></span><div><strong data-edit-id="dec-9-shared-1-title-train">Scenic train · Nanu Oya → Ella → Demodara</strong><p data-edit-id="dec-9-shared-1-body-train-diy">Conditional rail window only. Confirm the actual departure, two seats, service operation and arrival by 14:00 before selecting this option. Continue beyond Ella to cross Nine Arch Bridge before getting off at Demodara. Carry lunch; arrange a local tuk-tuk or bus connection there and keep your luggage with you.</p></div></li><li><span class="time-range"><time datetime="14:00">14:00</time>–<time datetime="16:00">16:00</time></span><div data-place-photo="bridge"><strong data-edit-id="dec-9-shared-3-title-train">Nine Arch Bridge · together</strong><p data-edit-id="dec-9-shared-3-body-train-diy">Both travellers visit the bridge viewpoints after the rail journey. Meet the driver at Demodara and use a locally checked road-access approach, keeping off active railway tracks. Preserve enough daylight for the onward shared base.</p></div></li><li><span class="time-range"><time datetime="16:00">16:00</time>–<time datetime="18:00">18:00</time></span><div><strong data-edit-id="dec-9-shared-4-title-train">Check in at the selected hiking base</strong><p data-edit-id="dec-9-shared-4-body-train">Ella Rock: stay in Ella. Stage 13: continue together to Haputale and check in there. Allow up to two hours for the onward drive, traffic and check-in; confirm with the driver.</p></div></li><li><span class="time-range"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="dec-9-shared-5-title-train">Dinner and organise tomorrow’s hike</strong><p data-edit-id="dec-9-shared-5-body-train-diy">Check the route and any local help you want, route, packed lunch and finish pickup. Maria stays at the same mountain base; there is no separate coast transfer.</p></div></li></ol></div></div><details class="transport-alternatives" id="transport-dec-9"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-9">Train: short local ride to Nanu Oya, then a confirmed service through Ella to Demodara to cross Nine Arch Bridge. Carry your luggage and arrange a local ride from the station. Road alternative to check: Nuwara Eliya → Bandarawela → Ella, with onward public transport or a one-off local ride to Haputale if choosing Stage 13. No official local timetable verified for all these connections. The train and road time blocks must be replaced by the services you actually find.</p><ul><li><a href="https://eservices.railway.gov.lk/schedule/searchTrain.action?lang=en" rel="noopener" target="_blank">Official rail timetable</a></li><li><a href="https://seatreservation.railway.gov.lk/mtktwebslr/" rel="noopener" target="_blank">Official rail seat booking</a></li><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=35&amp;to=1393&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Nuwara Eliya → Ella search</a></li><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=35&amp;to=1073&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Nuwara Eliya → Haputale search</a></li></ul></details>
+<div class="schedule-track" data-transport="road"><h5>Together · Ella, Nine Arch Bridge and the selected hiking base</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="dec-9-shared-0-title">Breakfast and checkout</strong><p data-edit-id="dec-9-shared-0-body-diy">Travel together from Nuwara Eliya. Carry your luggage and choose the train or road connections below; hire only the local rides you need.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="dec-9-shared-1-title">Shared transfer to Ella</strong><p data-edit-id="dec-9-shared-1-body">Use a private road transfer with a comfort break. A train is optional only if its verified timing preserves the bridge visit and daylight arrival at the selected base.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="14:00">14:00</time></span><div><strong data-edit-id="dec-9-shared-2-title">Lunch in Ella</strong><p data-edit-id="dec-9-shared-2-body">Eat before the bridge visit. If staying in Ella, drop luggage at the accommodation; otherwise keep it with the driver.</p></div></li><li><span class="time-range"><time datetime="14:00">14:00</time>–<time datetime="16:00">16:00</time></span><div data-place-photo="bridge"><strong data-edit-id="dec-9-shared-3-title">Nine Arch Bridge · together</strong><p data-edit-id="dec-9-shared-3-body-diy">Both Maria and Apostolos visit the bridge viewpoints. Arrange road access and a short locally checked walk, keeping off active railway tracks. A passing train is not guaranteed.</p></div></li><li><span class="time-range"><time datetime="16:00">16:00</time>–<time datetime="18:00">18:00</time></span><div><strong data-edit-id="dec-9-shared-4-title">Check in at the selected hiking base</strong><p data-edit-id="dec-9-shared-4-body">Ella Rock: stay in Ella. Stage 13: continue together to Haputale and check in there. Allow up to two hours for the onward drive, traffic and check-in; confirm with the driver.</p></div></li><li><span class="time-range"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="dec-9-shared-5-title">Dinner and organise tomorrow’s hike</strong><p data-edit-id="dec-9-shared-5-body-diy">Check the route and any local help you want, route, packed lunch and finish pickup. Maria stays at the same mountain base; there is no separate coast transfer.</p></div></li></ol></div><div class="schedule-track" data-transport="train"><h5>Together · scenic train and Nine Arch Bridge · conditional</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="dec-9-shared-0-title-train">Breakfast and transfer to Nanu Oya station</strong><p data-edit-id="dec-9-shared-0-body-train">Have breakfast at 08:00. The driver must confirm station pickup and check-in against the actual train departure. If the service cannot fit this start, use the road option rather than rushing.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="14:00">14:00</time></span><div><strong data-edit-id="dec-9-shared-1-title-train">Scenic train · Nanu Oya → Ella → Demodara</strong><p data-edit-id="dec-9-shared-1-body-train-diy">Conditional rail window only. Confirm the actual departure, two seats, service operation and arrival by 14:00 before selecting this option. Continue beyond Ella to cross Nine Arch Bridge before getting off at Demodara. Carry lunch; arrange a local tuk-tuk connection there and keep your luggage with you.</p></div></li><li><span class="time-range"><time datetime="14:00">14:00</time>–<time datetime="16:00">16:00</time></span><div data-place-photo="bridge"><strong data-edit-id="dec-9-shared-3-title-train">Nine Arch Bridge · together</strong><p data-edit-id="dec-9-shared-3-body-train-diy">Both travellers visit the bridge viewpoints after the rail journey. Meet the driver at Demodara and use a locally checked road-access approach, keeping off active railway tracks. Preserve enough daylight for the onward shared base.</p></div></li><li><span class="time-range"><time datetime="16:00">16:00</time>–<time datetime="18:00">18:00</time></span><div><strong data-edit-id="dec-9-shared-4-title-train">Check in at the selected hiking base</strong><p data-edit-id="dec-9-shared-4-body-train">Ella Rock: stay in Ella. Stage 13: continue together to Haputale and check in there. Allow up to two hours for the onward drive, traffic and check-in; confirm with the driver.</p></div></li><li><span class="time-range"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="dec-9-shared-5-title-train">Dinner and organise tomorrow’s hike</strong><p data-edit-id="dec-9-shared-5-body-train-diy">Check the route and any local help you want, route, packed lunch and finish pickup. Maria stays at the same mountain base; there is no separate coast transfer.</p></div></li></ol></div></div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-9-42-together">See Nine Arch Bridge together</strong>
@@ -1501,7 +1630,7 @@
 </div>
 </div>
 <div class="stop" data-date="10" data-thread="dec-10">
-<div class="date">10 DEC · Shared mountain base</div>
+<div class="date">10 DEC · Shared mountain base</div><button aria-expanded="false" class="weather-toggle" data-weather-day="10" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-10"></div>
 <h3>One primary hike · same mountain base</h3>
 <p class="sub">No coast transfer or diving for Maria; stay in the selected mountain base</p>
 <div class="travel-links"><a href="#hiking">One primary hike from the shared mountain base</a></div>
@@ -1519,6 +1648,12 @@
 </figure>
 <figure><a href="https://commons.wikimedia.org/wiki/File:Ella_Rock%2C_Srilanka.jpg" rel="noopener" target="_blank"><img alt="Ella Rock" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Ella_Rock%2C_Srilanka.jpg/500px-Ella_Rock%2C_Srilanka.jpg" width="500"/></a>
 <figcaption>Ella Rock · <a href="https://commons.wikimedia.org/wiki/File:Ella_Rock%2C_Srilanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Haputale,_Sri_Lanka,_Tea_plantations,_trees.jpg" rel="noopener" target="_blank"><img alt="Tea country near Haputale" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Haputale%2C_Sri_Lanka%2C_Tea_plantations%2C_trees.jpg/500px-Haputale%2C_Sri_Lanka%2C_Tea_plantations%2C_trees.jpg" width="500"/></a>
+<figcaption>Tea country near Haputale · <a href="https://commons.wikimedia.org/wiki/File:Haputale,_Sri_Lanka,_Tea_plantations,_trees.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Ella_Rock,_Srilanka.jpg" rel="noopener" target="_blank"><img alt="Ella Rock" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Ella_Rock%2C_Srilanka.jpg/500px-Ella_Rock%2C_Srilanka.jpg" width="500"/></a>
+<figcaption>Ella Rock · <a href="https://commons.wikimedia.org/wiki/File:Ella_Rock,_Srilanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
@@ -1579,7 +1714,7 @@
 </li>
 </ol>
 </div>
-</div><details class="transport-alternatives" id="transport-dec-10"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-10">Ella Rock uses a return walk from the Ella base. For Stage 13, arrange a local pickup from St Catherine back to Haputale before walking; no official bus timetable for that trail-end collection was verified. An optional local walking guide is separate from transport and does not manage the rest of the trip.</p><ul><li><a href="https://thepekoetrail.org/pekoe-stages/stage-13/" rel="noopener" target="_blank">Official Pekoe Trail Stage 13</a></li><li><a href="https://sltb.eseat.lk/bus/schedules" rel="noopener" target="_blank">Official SLTB searches</a></li></ul></details>
+</div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-10-49-together">Keep the full hike and one shared base</strong>
@@ -1593,7 +1728,7 @@
 </div>
 </div>
 <div class="stop" data-date="11" data-thread="dec-11">
-<div class="date">11 DEC · Together for safari</div>
+<div class="date">11 DEC · Together for safari</div><button aria-expanded="false" class="weather-toggle" data-weather-day="11" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-11"></div>
 <h3>Shared safari · Udawalawe overnight</h3>
 <p class="sub">Together from the mountains to Udawalawe · shared safari and overnight</p>
 <div class="travel-links"><a href="#practical">Together: mountains → Udawalawe safari</a></div>
@@ -1615,6 +1750,12 @@
 <figure><a href="https://commons.wikimedia.org/wiki/File:Ravana_Falls_Ella.jpg" rel="noopener" target="_blank"><img alt="Ravana Falls near Ella" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Ravana_Falls_Ella.jpg/500px-Ravana_Falls_Ella.jpg" width="500"/></a>
 <figcaption>Ravana Falls near Ella · <a href="https://commons.wikimedia.org/wiki/File:Ravana_Falls_Ella.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Udawalawe_Elephants_Sri_Lanka.jpg" rel="noopener" target="_blank"><img alt="Elephants in Udawalawe National Park" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Udawalawe_Elephants_Sri_Lanka.jpg/500px-Udawalawe_Elephants_Sri_Lanka.jpg" width="500"/></a>
+<figcaption>Elephants in Udawalawe National Park · <a href="https://commons.wikimedia.org/wiki/File:Udawalawe_Elephants_Sri_Lanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Elephant_Herd_Yala_National_Park.jpg" rel="noopener" target="_blank"><img alt="Elephant herd in Yala" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Elephant_Herd_Yala_National_Park.jpg/500px-Elephant_Herd_Yala_National_Park.jpg" width="500"/></a>
+<figcaption>Elephant herd in Yala · <a href="https://commons.wikimedia.org/wiki/File:Elephant_Herd_Yala_National_Park.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
 <div class="photo-dots"></div><button aria-label="Previous photo" data-step="-1" type="button">←</button><button aria-label="Next photo" data-step="1" type="button">→</button>
@@ -1633,7 +1774,7 @@
 </li>
 <li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="12:30">12:30</time></span>
 <div><strong data-edit-id="dec-11-38-together-together">Shared transfer to Udawalawe</strong>
-<p data-edit-id="dec-11-39-together-together-diy">The 2.5–3.5-hour allowance is for a direct road ride, not buses. The public route can require changes and longer waits. Confirm it locally before relying on a 14:00 safari; arrive in the park area with time to arrange the jeep and permits.</p>
+<p data-edit-id="dec-11-39-together-together-diy">The 2.5–3.5-hour allowance is for a direct road ride. Confirm it locally before relying on a 14:00 safari; arrive in the park area with time to arrange the jeep and permits.</p>
 </div>
 </li>
 <li><span class="time-range"><time datetime="12:30">12:30</time>–<time datetime="14:00">14:00</time></span>
@@ -1653,7 +1794,7 @@
 </li>
 </ol>
 </div>
-</div><details class="transport-alternatives" id="transport-dec-11"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-11">Public route to check: Ella/Haputale → Wellawaya, then a bus toward Udawalawe/Embilipitiya via Thanamalwila, changing where the conductor confirms. No through connection or timed afternoon arrival was verified. Check the actual services before choosing this over a one-off car; the direct-road time block is not a bus journey time. Arrange the safari jeep separately on arrival or directly through your accommodation.</p><ul><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=662&amp;to=914&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Wellawaya → Udawalawa search</a></li><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=1073&amp;to=662&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Haputale → Wellawaya search</a></li><li><a href="https://ntc.gov.lk/times/" rel="noopener" target="_blank">NTC official inter-provincial search</a></li></ul></details>
+</div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-11-46-together-together">Both travellers take the safari</strong>
@@ -1667,7 +1808,7 @@
 </div>
 </div>
 <div class="stop" data-date="12" data-thread="dec-12">
-<div class="date">12 DEC · Separate journeys</div>
+<div class="date">12 DEC · Separate journeys</div><button aria-expanded="false" class="weather-toggle" data-weather-day="12" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-12"></div>
 <h3>Maria flies home · Apostolos transfers to the
             coast</h3>
 <p class="sub">Proposed
@@ -1688,6 +1829,12 @@
 </figure>
 <figure><a href="https://commons.wikimedia.org/wiki/File:Elephas_maximus_maximus.jpg" rel="noopener" target="_blank"><img alt="Yala wildlife" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Elephas_maximus_maximus.jpg/500px-Elephas_maximus_maximus.jpg" width="500"/></a>
 <figcaption>Yala wildlife · <a href="https://commons.wikimedia.org/wiki/File:Elephas_maximus_maximus.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Unawatuna.jpg" rel="noopener" target="_blank"><img alt="Unawatuna beach" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Unawatuna.jpg/500px-Unawatuna.jpg" width="500"/></a>
+<figcaption>Unawatuna beach · <a href="https://commons.wikimedia.org/wiki/File:Unawatuna.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Mirissa_beach%2C_Srilanka.jpg" rel="noopener" target="_blank"><img alt="Mirissa beach" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Aerial_view_of_Mirissa_beach%2C_Srilanka.jpg/500px-Aerial_view_of_Mirissa_beach%2C_Srilanka.jpg" width="500"/></a>
+<figcaption>Mirissa beach · <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Mirissa_beach%2C_Srilanka.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
@@ -1742,7 +1889,7 @@
 </li>
 <li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="13:00">13:00</time></span>
 <div><strong data-edit-id="dec-12-38-together">Coast transfer with a break</strong>
-<p data-edit-id="dec-12-39-together-diy">A direct one-off ride can take roughly 2.5–3.5 hours plus a break. Public buses involve separate connections and a longer travel window; see the official links below. Stay in Unawatuna on 12–14 December.</p>
+<p data-edit-id="dec-12-39-together-diy">A direct one-off ride can take roughly 2.5–3.5 hours plus a break. Stay in Unawatuna on 12–14 December.</p>
 </div>
 </li>
 <li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="14:00">14:00</time></span>
@@ -1757,7 +1904,7 @@
 </li>
 </ol>
 </div>
-</div><details class="transport-alternatives" id="transport-dec-12"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-12">Maria: the direct one-off car is the practical flight-day option. A public route via Embilipitiya and Colombo, followed by airport bus 187, has multiple connections; no combination meeting the 16:00 CMB target was verified. Apostolos: ask for buses toward Matara via Embilipitiya, with a possible change toward Tangalle, then a coast bus to Unawatuna. The official Embilipitiya–Matara search returned no listed departure during this check, so confirm the route locally and allow substantially more time than the car window.</p><ul><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=1166&amp;to=39&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Embilipitiya → Colombo search</a></li><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=1166&amp;to=240&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Embilipitiya → Matara search</a></li><li><a href="https://www.sprpta.lk/schedulebyrouteall.php?routenumber=350" rel="noopener" target="_blank">Official coast route 350: Matara ↔ Galle</a></li><li><a href="https://www.airport.lk/passenger_guide/getting_arround/luxury_bus_service" rel="noopener" target="_blank">Official airport bus 187 information</a></li></ul></details>
+</div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-12-44-together-together">Maria flies home after the shared safari</strong>
@@ -1772,7 +1919,7 @@
 </div>
 </div>
 <div class="stop" data-date="13" data-thread="dec-13">
-<div class="date">13 DEC · Apostolos</div>
+<div class="date">13 DEC · Apostolos</div><button aria-expanded="false" class="weather-toggle" data-weather-day="13" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-13"></div>
 <h3 data-edit-id="diy-moved-13-0-diy">Unawatuna · afternoon diving</h3>
 <p class="sub" data-edit-id="diy-moved-13-1-diy">Independent day · choose a local dive centre directly</p>
 <div class="travel-links"><a href="#diving">Choose a local dive centre · nothing booked</a></div>
@@ -1793,6 +1940,9 @@
 </figure>
 <figure><a href="https://commons.wikimedia.org/wiki/File:Amazing_Coconut_Tree_Hill.jpg" rel="noopener" target="_blank"><img alt="View over Mirissa Bay" decoding="async" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Amazing_Coconut_Tree_Hill.jpg/500px-Amazing_Coconut_Tree_Hill.jpg" width="500"/></a>
 <figcaption>View over Mirissa Bay · <a href="https://commons.wikimedia.org/wiki/File:Amazing_Coconut_Tree_Hill.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Unawatuna.jpg" rel="noopener" target="_blank"><img alt="Unawatuna beach" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Unawatuna.jpg/500px-Unawatuna.jpg" width="500"/></a>
+<figcaption>Unawatuna beach · <a href="https://commons.wikimedia.org/wiki/File:Unawatuna.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
@@ -1832,7 +1982,7 @@
 </li>
 </ol>
 </div>
-</div><details class="transport-alternatives" id="transport-dec-13"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-13">Stay in Unawatuna for your locally arranged dive session. Walk or take a local tuk-tuk to the chosen dive centre. There is no long intercity transfer or public boat timetable for this activity; agree the session directly with the dive centre.</p><ul><li><a href="https://www.unawatunadiving.com/unawatuna/" rel="noopener" target="_blank">Unawatuna dive-centre information · commercial candidate, not a booking</a></li></ul></details>
+</div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="diy-moved-13-14-diy">Diving before the rainforest</strong>
@@ -1846,10 +1996,10 @@
 </div>
 </div>
 <div class="stop" data-date="14" data-thread="dec-14">
-<div class="date">14 DEC · Apostolos</div>
+<div class="date">14 DEC · Apostolos</div><button aria-expanded="false" class="weather-toggle" data-weather-day="14" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-14"></div>
 <h3 data-edit-id="diy-moved-14-0-diy">Galle Fort · explore independently</h3>
 <p class="sub" data-edit-id="diy-moved-14-1-diy">Walk the Fort yourself · optional local guide if wanted · return to Unawatuna</p>
-<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Unawatuna&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Unawatuna → Galle (15–30 min each way)</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Ahangama&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Ahangama → Galle (40–60 min each way)</a><a href="#practical">🚶 Galle
+<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Unawatuna&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-car"/></svg> Unawatuna → Galle (15–30 min each way)</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Ahangama&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-car"/></svg> Ahangama → Galle (40–60 min each way)</a><a href="#practical"><svg aria-hidden="true" class="icon"><use href="#i-walk"/></svg> Galle
               visit (3–5 h)</a><a href="#plans">⇄ Alternatives</a></div>
 <div class="stop-media">
 <div class="stop-map">
@@ -1862,6 +2012,9 @@
 </figure>
 <figure><a href="https://commons.wikimedia.org/wiki/File:Galle_Fort%2C_Sri_Lanka.JPG" rel="noopener" target="_blank"><img alt="Galle Fort" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Galle_Fort%2C_Sri_Lanka.JPG/500px-Galle_Fort%2C_Sri_Lanka.JPG" width="500"/></a>
 <figcaption>Galle Fort · <a href="https://commons.wikimedia.org/wiki/File:Galle_Fort%2C_Sri_Lanka.JPG" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Unawatuna.jpg" rel="noopener" target="_blank"><img alt="Unawatuna beach" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Unawatuna.jpg/500px-Unawatuna.jpg" width="500"/></a>
+<figcaption>Unawatuna beach · <a href="https://commons.wikimedia.org/wiki/File:Unawatuna.jpg" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
@@ -1901,7 +2054,7 @@
 </li>
 <li><span class="time-range"><time datetime="15:30">15:30</time>–<time datetime="17:30">17:30</time></span>
 <div><strong data-edit-id="diy-moved-14-15">Return and coast downtime</strong>
-<p data-edit-id="diy-moved-14-16-diy">Return to the same accommodation rather than adding a hotel move. If you prefer sunset in the Fort, check the return bus or arrange a local tuk-tuk.</p>
+<p data-edit-id="diy-moved-14-16-diy">Return to the same accommodation rather than adding a hotel move. If you prefer sunset in the Fort, arrange a local tuk-tuk.</p>
 </div>
 </li>
 <li><span class="time-range"><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></span>
@@ -1911,24 +2064,24 @@
 </li>
 </ol>
 </div>
-</div><details class="transport-alternatives" id="transport-dec-14"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-14">Use the Galle–Matara coast corridor, route 350, from the Unawatuna main road toward Galle; return in the Matara direction and confirm the Unawatuna stop with the conductor. The official table gives terminal departures, not exact passing times at Unawatuna. Walk or take a tuk-tuk between the beach accommodation and the main-road bus stop. A local Fort guide is optional.</p><ul><li><a href="https://www.sprpta.lk/schedulebyrouteall.php?routenumber=350" rel="noopener" target="_blank">Official route 350 timetable: Galle ↔ Matara</a></li></ul></details>
+</div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="diy-moved-14-19-diy">Galle stays in the trip</strong>
-<p data-edit-id="diy-moved-14-20-diy">Use the local coast bus or a tuk-tuk to Galle, then explore the ramparts, lighthouse and lanes on foot. Hire a local guide only if you want one.</p>
+<p data-edit-id="diy-moved-14-20-diy">Use a tuk-tuk to Galle, then explore the ramparts, lighthouse and lanes on foot. Hire a local guide only if you want one.</p>
 </li>
 </ul>
 <details>
 <summary>More Information</summary>
-<p data-edit-id="diy-moved-14-21-diy">Return to Unawatuna tonight. The rainforest replaces the following coastal day, so pack for Sinharaja rather than another beach day.</p><a href="#sources">Sources and checks ↗</a>
+<p data-edit-id="diy-moved-14-21-diy">Return to Unawatuna tonight and pack for the Sinharaja rainforest visit.</p><a href="#sources">Sources and checks ↗</a>
 </details>
 </div>
 </div>
 <div class="stop" data-date="15" data-thread="dec-15">
-<div class="date">15 DEC · Apostolos</div>
+<div class="date">15 DEC · Apostolos</div><button aria-expanded="false" class="weather-toggle" data-weather-day="15" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-15"></div>
 <h3 data-edit-id="diy-moved-15-0-diy">Sinharaja rainforest · Deniyaya/Pitadeniya side</h3>
 <p class="sub" data-edit-id="diy-moved-15-1-diy">Independent rainforest visit · overnight near the chosen forest entrance</p>
-<div class="travel-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sinharaja+Pitadeniya+Entrance" rel="noopener" target="_blank">Check the Pitadeniya access point</a><a href="#public-transport">Bus alternative via Matara and Deniyaya</a></div>
+<div class="travel-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sinharaja+Pitadeniya+Entrance" rel="noopener" target="_blank">Check the Pitadeniya access point</a></div>
 <div class="stop-media">
 <div class="stop-map">
 <div aria-label="15 December route map" class="local-map" role="region"></div>
@@ -1939,24 +2092,24 @@
 <div class="photo-dots"></div><button aria-label="Previous photo" data-step="-1" type="button">←</button><button aria-label="Next photo" data-step="1" type="button">→</button>
 </div>
 </div></div>
-<div class="day-schedule" data-schedule-day="15"><h4 data-edit-id="diy-15-schedule">Suggested day · adjust to actual transport</h4><div class="schedule-track"><h5 data-edit-id="diy-15-track">Apostolos · one-off ride, local forest visit and overnight</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="diy-15-0-title">Breakfast and checkout in Unawatuna</strong><p data-edit-id="diy-15-0-body">Take your luggage and arrange only this journey directly. A one-off car is the practical choice for keeping a full afternoon in the forest; no driver is retained for the rest of the trip.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="diy-15-1-title">Unawatuna → Deniyaya / Pitadeniya area</strong><p data-edit-id="diy-15-1-body">Allow a generous 3–4-hour road and entrance-access window, confirmed against the actual accommodation and gate. Choose the Deniyaya/Pitadeniya side before booking a room; the different Sinharaja entrances are not interchangeable.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="14:00">14:00</time></span><div><strong data-edit-id="diy-15-2-title">Lunch, bags and forest tickets</strong><p data-edit-id="diy-15-2-body">Check in or ask the accommodation to store luggage. Arrange entry and an approved local forest guide directly at the gate or through the accommodation. Confirm the day’s access, fees and latest finish; this is a local site arrangement, not a managed tour.</p></div></li><li><span class="time-range"><time datetime="14:00">14:00</time>–<time datetime="17:00">17:00</time></span><div data-place-photo="forest"><strong data-edit-id="diy-15-3-title">Sinharaja forest walk</strong><p data-edit-id="diy-15-3-body">Take a locally agreed trail suited to the weather and your energy. Budget for a local forest guide as an entry requirement and reconfirm the current rule at the ticket office. Bring rain protection, water and footwear suitable for mud and leeches; finish before the gate closes.</p></div></li><li><span class="time-range"><time datetime="17:00">17:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="diy-15-4-title">Forest-area overnight and dinner</strong><p data-edit-id="diy-15-4-body">Stay near the same access point. Arrange tomorrow’s local ride to Deniyaya bus stand, and recheck the published 10:30 Colombo service before relying on it.</p></div></li></ol></div></div><details class="transport-alternatives" id="transport-dec-15"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-15">Bus alternative: Unawatuna main road → Matara on the coast corridor, then route 360 Matara → Deniyaya, followed by a local tuk-tuk/car to the actual Pitadeniya-area accommodation. The southern authority publishes route 360 departures from Matara including 10:30, 11:30 and 12:30; recheck them for 15 December. These are terminal departures, not a guaranteed connection. No official local timetable verified for Deniyaya–forest access. Public transport may use most of the day; if it prevents the full afternoon walk, move the walk to the 16th and use a one-off car afterward rather than the 10:30 Colombo bus.</p><ul><li><a href="https://www.sprpta.lk/schedulebyrouteall.php?routenumber=350" rel="noopener" target="_blank">Official route 350 timetable: Galle ↔ Matara</a></li><li><a href="https://www.sprpta.lk/schedulebyrouteall.php?routenumber=360" rel="noopener" target="_blank">Official route 360 timetable: Matara ↔ Deniyaya</a></li></ul></details>
+<div class="day-schedule" data-schedule-day="15"><h4 data-edit-id="diy-15-schedule">Suggested day · adjust to actual transport</h4><div class="schedule-track"><h5 data-edit-id="diy-15-track">Apostolos · one-off ride, local forest visit and overnight</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="diy-15-0-title">Breakfast and checkout in Unawatuna</strong><p data-edit-id="diy-15-0-body">Take your luggage and arrange only this journey directly. A one-off car is the practical choice for keeping a full afternoon in the forest; no driver is retained for the rest of the trip.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="13:00">13:00</time></span><div><strong data-edit-id="diy-15-1-title">Unawatuna → Deniyaya / Pitadeniya area</strong><p data-edit-id="diy-15-1-body">Allow a generous 3–4-hour road and entrance-access window, confirmed against the actual accommodation and gate. Choose the Deniyaya/Pitadeniya side before booking a room; the different Sinharaja entrances are not interchangeable.</p></div></li><li><span class="time-range"><time datetime="13:00">13:00</time>–<time datetime="14:00">14:00</time></span><div><strong data-edit-id="diy-15-2-title">Lunch, bags and forest tickets</strong><p data-edit-id="diy-15-2-body">Check in or ask the accommodation to store luggage. Arrange entry and an approved local forest guide directly at the gate or through the accommodation. Confirm the day’s access, fees and latest finish; this is a local site arrangement, not a managed tour.</p></div></li><li><span class="time-range"><time datetime="14:00">14:00</time>–<time datetime="17:00">17:00</time></span><div data-place-photo="forest"><strong data-edit-id="diy-15-3-title">Sinharaja forest walk</strong><p data-edit-id="diy-15-3-body">Take a locally agreed trail suited to the weather and your energy. Budget for a local forest guide as an entry requirement and reconfirm the current rule at the ticket office. Bring rain protection, water and footwear suitable for mud and leeches; finish before the gate closes.</p></div></li><li><span class="time-range"><time datetime="17:00">17:00</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="diy-15-4-title">Forest-area overnight and dinner</strong><p data-edit-id="diy-15-4-body">Stay near the same access point. Arrange tomorrow’s local ride to Deniyaya and recheck the onward Colombo service before relying on it.</p></div></li></ol></div></div>
 <div class="day-highlights">
 <ul class="highlight-list">
-<li><strong data-edit-id="diy-moved-15-10-diy">Rainforest instead of a third coastal day</strong>
-<p data-edit-id="diy-moved-15-11-diy">Sinharaja replaces the last coastal day. The main plan uses a one-off ride to preserve the afternoon forest walk, followed by a night near the entrance.</p>
+<li><strong data-edit-id="diy-moved-15-10-diy">Sinharaja rainforest day</strong>
+<p data-edit-id="diy-moved-15-11-diy">The main plan uses a one-off ride to preserve the afternoon forest walk, followed by a night near the entrance.</p>
 </li>
 </ul>
 <details>
 <summary>More Information</summary>
-<p data-edit-id="diy-moved-15-12-diy">Bus alternative: Unawatuna main road → Matara, then route 360 to Deniyaya and a local ride to the forest accommodation. This takes longer and may leave no full afternoon walk. If choosing buses here, move the forest walk to the 16th and use a later one-off car to the airport area; do not also assume the 10:30 bus can fit.</p><a href="#sources">Sources and checks ↗</a>
+<p data-edit-id="diy-moved-15-12-diy">Confirm the Pitadeniya access point, an approved forest guide and current entry rules locally before arriving.</p><a href="#sources">Sources and checks ↗</a>
 </details>
 </div>
 </div>
 <div class="stop" data-date="16" data-thread="dec-16">
-<div class="date">16 DEC · Apostolos</div>
+<div class="date">16 DEC · Apostolos</div><button aria-expanded="false" class="weather-toggle" data-weather-day="16" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-16"></div>
 <h3 data-edit-id="dec-16-1-diy">Sinharaja → Colombo → airport area</h3>
 <p class="sub" data-edit-id="dec-16-2-diy">Independent return journey · overnight near CMB before the 17 December flight</p>
-<div class="travel-links"><a href="#public-transport">Official bus timetables and source notes</a><a href="#flights">17 December flight · airport target 16:00</a></div>
+<div class="travel-links"><a href="#flights">17 December flight · airport target 16:00</a></div>
 <div class="stop-media">
 <div class="stop-map">
 <div aria-label="16 December route map" class="local-map" role="region"></div>
@@ -1969,31 +2122,34 @@
 <figure><a href="https://commons.wikimedia.org/wiki/File:Fibreglass_fishing_boat_on_Negombo_Beach.JPG" rel="noopener" target="_blank"><img alt="Fishing boat at Negombo" height="310" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Fibreglass_fishing_boat_on_Negombo_Beach.JPG/500px-Fibreglass_fishing_boat_on_Negombo_Beach.JPG" width="500"/></a>
 <figcaption>Fishing boat at Negombo · <a href="https://commons.wikimedia.org/wiki/File:Fibreglass_fishing_boat_on_Negombo_Beach.JPG" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
 </figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:Colombo_National_Museum_Sri_Lanka.JPG" rel="noopener" target="_blank"><img alt="Colombo National Museum" height="310" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Colombo_National_Museum_Sri_Lanka.JPG/500px-Colombo_National_Museum_Sri_Lanka.JPG" width="500"/></a>
+<figcaption>Colombo National Museum · <a href="https://commons.wikimedia.org/wiki/File:Colombo_National_Museum_Sri_Lanka.JPG" rel="noopener" target="_blank">Photo credit &amp; licence</a></figcaption>
+</figure>
 </div>
 <div class="slide-controls"><span aria-live="polite" class="photo-count"></span>
 <div class="photo-dots"></div><button aria-label="Previous photo" data-step="-1" type="button">←</button><button aria-label="Next photo" data-step="1" type="button">→</button>
 </div>
 </div>
 </div>
-<div class="day-schedule" data-schedule-day="16"><h4 data-edit-id="diy-16-schedule">Suggested day · adjust to actual transport</h4><div class="schedule-track"><h5 data-edit-id="diy-16-track">Apostolos · published bus option and airport-area overnight</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="diy-16-0-title">Breakfast, pack and check the bus</strong><p data-edit-id="diy-16-0-body">The forest walk is planned for yesterday. Recheck the 10:30 Deniyaya → Colombo service and its boarding point. Keep your 17 December flight at 20:05 and the 16:00 airport target tomorrow.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="10:15">10:15</time></span><div><strong data-edit-id="diy-16-1-title">Local ride to Deniyaya bus stand</strong><p data-edit-id="diy-16-1-body">Arrange a tuk-tuk or local car from the actual forest accommodation and reach the stand before departure. This last-mile journey is separate from the intercity bus; confirm the fare and pickup locally.</p></div></li><li><span class="time-range"><time datetime="10:30">10:30</time>–<time datetime="16:10">16:10</time></span><div><strong data-edit-id="diy-16-2-title">Deniyaya → Colombo · published SLTB route 60 option</strong><p data-edit-id="diy-16-2-body">The official SLTB search currently lists this departure and arrival. It is not booked or confirmed for 16 December. Carry lunch and water, keep your bags with you, and confirm where the bus terminates in Colombo.</p></div></li><li><span class="time-range"><time datetime="16:10">16:10</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="diy-16-3-title">Colombo → CMB / airport-area accommodation</strong><p data-edit-id="diy-16-3-body">Continue to the route 187 airport-bus boarding point and allow for waiting, traffic and the local ride to your hotel. Use the airport’s official service page to verify the current pickup and terminal access. A one-off taxi is an alternative if the bus connection does not work.</p></div></li><li><span class="time-range"><time datetime="19:30">19:30</time>–<time datetime="21:00">21:00</time></span><div><strong data-edit-id="diy-16-4-title">Dinner and airport-area overnight</strong><p data-edit-id="diy-16-4-body">Rest near the airport. No Colombo sightseeing is added to this connection day. Confirm tomorrow’s hotel-to-terminal journey and airline boarding requirements.</p></div></li></ol></div></div><details class="transport-alternatives" id="transport-dec-16"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-16">The official SLTB search currently lists Deniyaya → Colombo route 60 at 08:05–14:05 and 10:30–16:10. The main schedule uses the later service after breakfast and a local ride from your forest accommodation. Recheck the day’s service, boarding point and seats directly; no ticket is reserved. Then use airport bus 187, checking its Colombo boarding point and BIA access, plus a short ride to your airport-area hotel. If the forest walk moves to this morning, these departures do not fit and a later direct car is the fallback.</p><ul><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=1596&amp;to=39&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Deniyaya → Colombo timetable search</a></li><li><a href="https://www.airport.lk/passenger_guide/getting_arround/luxury_bus_service" rel="noopener" target="_blank">Official airport bus 187 information · no exact departure table verified</a></li><li><a href="https://ntc.gov.lk/times/" rel="noopener" target="_blank">NTC official inter-provincial search</a></li></ul></details>
+<div class="day-schedule" data-schedule-day="16"><h4 data-edit-id="diy-16-schedule">Suggested day · adjust to actual transport</h4><div class="schedule-track"><h5 data-edit-id="diy-16-track">Apostolos · return transfer and airport-area overnight</h5><ol class="time-blocks"><li><span class="time-range"><time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time></span><div><strong data-edit-id="diy-16-0-title">Breakfast and pack</strong><p data-edit-id="diy-16-0-body">The forest walk is planned for yesterday. Recheck the Deniyaya → Colombo transfer and its departure point. Keep your 17 December flight at 20:05 and the 16:00 airport target tomorrow.</p></div></li><li><span class="time-range"><time datetime="09:00">09:00</time>–<time datetime="10:15">10:15</time></span><div><strong data-edit-id="diy-16-1-title">Local ride to Deniyaya</strong><p data-edit-id="diy-16-1-body">Arrange a tuk-tuk or local car from the actual forest accommodation and reach Deniyaya before departure. Confirm the fare and pickup locally.</p></div></li><li><span class="time-range"><time datetime="10:30">10:30</time>–<time datetime="16:10">16:10</time></span><div><strong data-edit-id="diy-16-2-title">Deniyaya → Colombo · onward transfer</strong><p data-edit-id="diy-16-2-body">Book this transfer in advance; it is not yet reserved for 16 December. Carry lunch and water, keep your bags with you, and confirm where it terminates in Colombo.</p></div></li><li><span class="time-range"><time datetime="16:10">16:10</time>–<time datetime="19:30">19:30</time></span><div><strong data-edit-id="diy-16-3-title">Colombo → CMB / airport-area accommodation</strong><p data-edit-id="diy-16-3-body">Continue to the airport area, allowing for waiting, traffic and the final ride to your hotel. A one-off taxi is the simplest option if the connection does not work.</p></div></li><li><span class="time-range"><time datetime="19:30">19:30</time>–<time datetime="21:00">21:00</time></span><div><strong data-edit-id="diy-16-4-title">Dinner and airport-area overnight</strong><p data-edit-id="diy-16-4-body">Rest near the airport. No Colombo sightseeing is added to this connection day. Confirm tomorrow’s hotel-to-terminal journey and airline boarding requirements.</p></div></li></ol></div></div>
 <div class="day-highlights">
 <ul class="highlight-list">
-<li><strong data-edit-id="dec-16-28-diy">Return by public transport before flight day</strong>
-<p data-edit-id="dec-16-29-diy">The main option is a local ride to Deniyaya, the published 10:30 bus to Colombo, then the airport bus and a short final ride to the hotel.</p>
+<li><strong data-edit-id="dec-16-28-diy">Return toward the airport before flight day</strong>
+<p data-edit-id="dec-16-29-diy">The main option is a local ride to Deniyaya, an onward transfer to Colombo, then a short final ride to the hotel.</p>
 </li>
 </ul>
 <details>
 <summary>More Information</summary>
-<p data-edit-id="dec-16-30-diy">If the forest walk moves to this morning because you used buses on the 15th, the 10:30 departure no longer fits. Keep a one-off direct car to the airport area after the walk instead. All bus times must be rechecked; no ticket or connection has been reserved.</p><a href="#sources">Sources and
+<p data-edit-id="dec-16-30-diy">If the forest walk moves to this morning, keep a one-off direct car to the airport area after the walk instead. Recheck all transfer times; no ticket or connection has been reserved.</p><a href="#sources">Sources and
                 checks ↗</a>
 </details>
 </div>
 </div>
 <div class="stop" data-date="17" data-thread="dec-17">
-<div class="date">17 DEC · Apostolos</div>
+<div class="date">17 DEC · Apostolos</div><button aria-expanded="false" class="weather-toggle" data-weather-day="17" type="button"><span aria-hidden="true" class="weather-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-17"></div>
 <h3 data-edit-id="dec-17-1">Colombo → Delhi → Athens</h3>
 <p class="sub" data-edit-id="dec-17-2">Supplied return tickets · CMB 20:05 · Athens arrival 18 Dec 11:55</p>
-<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Negombo&amp;destination=Colombo+Bandaranaike+Airport&amp;travelmode=driving" rel="noopener" target="_blank">Accommodation → CMB (allow up to 90 min)</a><a href="#flights">✈ CMB → DEL
+<div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Negombo&amp;destination=Colombo+Bandaranaike+Airport&amp;travelmode=driving" rel="noopener" target="_blank">Accommodation → CMB (allow up to 90 min)</a><a href="#flights"><svg aria-hidden="true" class="icon"><use href="#i-plane"/></svg> CMB → DEL
               → ATH · 17–18 Dec</a></div>
 <div class="stop-media">
 <div class="stop-map">
@@ -2069,7 +2225,7 @@
 </li>
 </ol>
 </div>
-</div><details class="transport-alternatives" id="transport-dec-17"><summary>Public transport · route and official timetable links</summary><p data-edit-id="public-route-17">Keep the flight-day journey local. Ask about Negombo → Katunayake/Averiwatta buses and any last-mile ride to the terminal, but no official local timetable meeting the 16:00 airport target was verified. A short one-off taxi/tuk-tuk is the practical fallback; confirm terminal access, bags and pickup yourselves.</p><ul><li><a href="https://sltb.eseat.lk/bus/schedule/search?from=697&amp;to=792&amp;start=00%3A00&amp;end=23%3A59&amp;bus_type=any" rel="noopener" target="_blank">Official SLTB: Negombo → Katunayake search</a></li><li><a href="https://www.airport.lk/passenger_guide/getting_arround/luxury_bus_service" rel="noopener" target="_blank">Airport official transport information</a></li></ul></details>
+</div>
 <div class="day-highlights">
 <ul class="highlight-list">
 <li><strong data-edit-id="dec-17-21">Return tickets supplied · 17–18 December</strong>
@@ -2085,7 +2241,8 @@
 </details>
 </div>
 </div>
-<section class="panel" data-thread="plans" id="plans"><h2 data-edit-id="plans-shared-title-diy">Independent trip · shared route and transport choices</h2><p data-edit-id="plans-shared-summary-diy">Independent trip: stay together through the mountains, Nine Arch Bridge on 9 December, and Udawalawe safari and overnight on the 11th. Maria has no diving scheduled and flies home on 12 December. Apostolos then has diving on the 13th, Galle on the 14th, Sinharaja on the 15th and an airport-area overnight on the 16th.</p><div class="itinerary-choice" id="hike-choice"><label for="hike-select">Primary mountain hike · 10 December</label><select aria-describedby="hike-help" id="hike-select" name="hike"><option value="stage13">Pekoe Trail Stage 13 · Haputale base</option><option value="ella">Ella Rock · Ella base</option></select><p class="sub" data-edit-id="plans-shared-hike" id="hike-help">Both travellers stay at the selected base on 9–10 December. Confirm Maria’s hiking participation separately; resting locally does not require another hotel or a separate driver.</p></div><p data-edit-id="plans-shared-bookings-diy">Independent trip. Flights and Palitha Homestay for the first night are confirmed from your information. Other rooms, transport, local guides, the safari jeep and the dive session are for you to arrange directly as needed.</p><div class="itinerary-choice"><label for="transport-select">Shared journey on 9 December</label><select aria-describedby="train-help" id="transport-select"><option value="road">Road · public connections or a one-off ride</option><option value="train">Scenic train · Nanu Oya → Ella → Demodara, if available</option></select><p data-edit-id="shared-train-help-diy" id="train-help">Travel together. The train option continues past Ella to Demodara to cross Nine Arch Bridge, then you arrange your own local ride to the viewpoints and shared base. Use it only after checking the actual 9 December service, two seats and arrival by 14:00. Carry your luggage; these are planning windows, not published departures.</p><p><a href="https://seatreservation.railway.gov.lk/mtktwebslr/" rel="noopener" target="_blank">Check official seats</a><span data-edit-id="shared-train-booking-1"> · </span><a href="https://eservices.railway.gov.lk/schedule/searchTrain.action?lang=en" rel="noopener" target="_blank">Check the official timetable</a><span data-edit-id="shared-train-booking-3-diy">. Reserve seats together if available and confirm the train stops at Demodara. Nanu Oya → Ella alone ends before Nine Arch Bridge. Arrange local tuk-tuks or buses separately and keep your luggage with you.</span></p></div></section>
+</section>
+<section class="panel" data-thread="plans" id="plans"><h2 data-edit-id="plans-shared-title-diy">Independent trip · shared route and transport choices</h2><p data-edit-id="plans-shared-summary-diy">Independent trip: stay together through the mountains, Nine Arch Bridge on 9 December, and Udawalawe safari and overnight on the 11th. Maria has no diving scheduled and flies home on 12 December. Apostolos then has diving on the 13th, Galle on the 14th, Sinharaja on the 15th and an airport-area overnight on the 16th.</p><div class="itinerary-choice" id="hike-choice"><label for="hike-select">Primary mountain hike · 10 December</label><select aria-describedby="hike-help" id="hike-select" name="hike"><option value="stage13">Pekoe Trail Stage 13 · Haputale base</option><option value="ella">Ella Rock · Ella base</option></select><p class="sub" data-edit-id="plans-shared-hike" id="hike-help">Both travellers stay at the selected base on 9–10 December. Confirm Maria’s hiking participation separately; resting locally does not require another hotel or a separate driver.</p></div><p data-edit-id="plans-shared-bookings-diy">Independent trip. Flights and Palitha Homestay for the first night are confirmed from your information. Other rooms, transport, local guides, the safari jeep and the dive session are for you to arrange directly as needed.</p><div class="itinerary-choice"><label for="transport-select">Shared journey on 9 December</label><select aria-describedby="train-help" id="transport-select"><option value="road">Road · public connections or a one-off ride</option><option value="train">Scenic train · Nanu Oya → Ella → Demodara, if available</option></select><p data-edit-id="shared-train-help-diy" id="train-help">Travel together. The train option continues past Ella to Demodara to cross Nine Arch Bridge, then you arrange your own local ride to the viewpoints and shared base. Use it only after checking the actual 9 December service, two seats and arrival by 14:00. Carry your luggage; these are planning windows, not published departures.</p><p><a href="https://seatreservation.railway.gov.lk/mtktwebslr/" rel="noopener" target="_blank">Check official seats</a><span data-edit-id="shared-train-booking-1"> · </span><a href="https://eservices.railway.gov.lk/schedule/searchTrain.action?lang=en" rel="noopener" target="_blank">Check the official timetable</a><span data-edit-id="shared-train-booking-3-diy">. Reserve seats together if available and confirm the train stops at Demodara. Nanu Oya → Ella alone ends before Nine Arch Bridge. Arrange local tuk-tuks separately and keep your luggage with you.</span></p></div></section>
       <section class="panel" data-thread="hiking" id="hiking">
 <h2 data-edit-id="hiking-1">Serious hiking choices</h2>
 <p><strong data-edit-id="hiking-3">Horton Plains</strong><span data-edit-id="hiking-2-together-diy"> · 9 km loop, approximately 200–350 m gain (planning estimate), 3–4 hours, moderate. Start and finish at the visitor centre and arrange a local return ride from Nuwara Eliya. Start early, carry waterproofs and a warm layer, and check the current route and entry rules with park staff. No pre-booked walking guide is assumed.</span></p>
@@ -2159,14 +2316,13 @@
 <p><strong data-edit-id="practical-3">Train status</strong><span data-edit-id="practical-2"> · Sri Lanka
             Railways announced restoration of Badulla–Nanu Oya services in June 2026. This supports a possible Nanu
             Oya–Ella journey but does not confirm a train or seats on 9 December. Recheck the official
-            timetable/reservations shortly before travel. If unavailable, use the 2.5–3.5-hour road fallback; buses can
-            require changes and substantially more time.</span></p>
-<p data-edit-id="shared-practical-1-diy">Getting around · self-organised buses, trains and local rides, not a retained driver or managed itinerary. Keep a one-off driver for 5 December because the airport–Polonnaruwa–Sigiriya timing is tight. Use another local ride only where a verified public connection cannot meet the day’s access or flight deadline.</p>
+            timetable/reservations shortly before travel. If unavailable, use the 2.5–3.5-hour road fallback; changes of vehicle can substantially increase travel time.</span></p>
+<p data-edit-id="shared-practical-1-diy">Getting around · self-organised trains and local rides, not a retained driver or managed itinerary. Keep a one-off driver for 5 December because the airport–Polonnaruwa–Sigiriya timing is tight. Use another local ride only where a verified public connection cannot meet the day’s access or flight deadline.</p>
 <p data-edit-id="shared-practical-2-diy">Udawalawe · both travellers take the afternoon safari on 11 December and stay nearby together. Arrange the jeep, its driver, entry permits and any park-required staff directly in the park area or through your accommodation. This is one local activity, not someone managing the rest of the trip. Recheck park access and the exit time.</p>
 <p><strong data-edit-id="practical-9">December weather</strong><span data-edit-id="practical-8-diy">· northeast-monsoon exposure is stronger in the north/east, while the southwest is in its usual coastal dive season. The central highlands can still be cold, wet and misty. Reserve hiking mornings, keep a wet-weather rest/tea-estate option, and let the local dive centre cancel unsafe ocean outings.</span></p>
 <p data-edit-id="shared-practical-4-arrival-diy-diy">Stays and access · first night booked: Palitha Homestay, 5–6 December. Other nights to self-book: Kandy on the 6th, Nuwara Eliya on 7–8, Haputale/Ella on 9–10, Udawalawe on the 11th, Unawatuna for Apostolos on 12–14, Sinharaja’s Deniyaya/Pitadeniya side on the 15th, and near CMB on the 16th. Confirm each local connection and entry requirement yourselves.</p>
 </section>
-      <section class="panel" id="public-transport"><h2 data-edit-id="public-transport-heading">Official bus timetables · independent travel</h2><p data-edit-id="public-transport-intro">Open the transport note on each day for route-specific links and the connections to check. Published schedules are not bookings. The time blocks in the itinerary are planning windows, not bus departures unless explicitly identified as a published service.</p><p data-edit-id="public-transport-coverage">Official coverage is incomplete. SLTB’s search lists selected services, so an empty result does not prove that no local bus runs. A route map, live tracker or service-information page is not a timetable. Where no official local schedule was verified, ask at the bus stand or choose a one-off local ride; do not rely on an invented departure.</p><ul><li><a href="https://sltb.eseat.lk/bus/schedules" rel="noopener" target="_blank">SLTB official timetable search</a> · supported by the <a href="https://www.transport.gov.lk/web/index.php?catid=8&amp;id=335&amp;lang=en&amp;option=com_content&amp;view=article" rel="noopener" target="_blank">Ministry of Transport’s description of the 1315/SLTB service</a>.</li><li><a href="https://ntc.gov.lk/times/" rel="noopener" target="_blank">National Transport Commission · inter-provincial timetable search</a>.</li><li><a href="https://www.sprpta.lk/?page_id=1120" rel="noopener" target="_blank">Southern Provincial Road Passenger Transport Authority · route timetables</a>. Route 350 covers Galle–Matara; route 360 covers Matara–Deniyaya.</li><li><a href="https://tsa.cp.gov.lk/bus-routes.php" rel="noopener" target="_blank">Central Province Transport Services Authority · route information</a>. The page did not respond during this check, so no local departure time is claimed from it.</li><li><a href="https://www.airport.lk/passenger_guide/getting_arround/luxury_bus_service" rel="noopener" target="_blank">Airport authority · 187 Colombo Fort–BIA bus service</a>. Confirm the boarding point and terminal access; no exact departure table was verified.</li></ul><p data-edit-id="public-transport-checked">Research checked 20 November 2026. Recheck the actual travel date and direction. Do not treat a terminal departure as an exact time at an intermediate stop, or a search result as a reserved seat.</p></section>
+      
 <section class="panel" data-thread="sources" id="sources">
 <h2 data-edit-id="sources-1">Sources and outstanding decisions</h2>
 <p data-edit-id="sources-2-together-diy-diy">Independent-trip revision · 20 November 2026. No trip operator or permanent driver is assumed. First night booked at Palitha Homestay; other arrangements are self-booked or paid locally. Apostolos dives on 13 December, visits Galle on the 14th and Sinharaja on the 15th, then travels toward CMB on the 16th. Maria’s bridge visit and safari remain shared before her 12 December flight.</p>
@@ -2228,10 +2384,10 @@
                 tickets offline. </span><a href="#flights">Flights</a></span></label>
 <label for="todo-driver-arrival-diy"><input id="todo-driver-arrival-diy" type="checkbox"/><span data-edit-id="todo-driver-arrival-diy-text">Arrange a one-off driver for 5 December: airport → Polonnaruwa → booked Palitha Homestay in Sigiriya. Confirm the full day’s price, waiting, luggage and arrival-delay plan. This does not hire a driver for the rest of the trip.</span></label>
 <label for="todo-stays-together-arrival-diy"><input id="todo-stays-together-arrival-diy" type="checkbox"/><span data-edit-id="todo-stays-together-arrival-diy-text">First night booked: Palitha Homestay, 5–6 December, Standard Triple Room, approximately €19.28 total. Self-book the other nights: Kandy 6th, Nuwara Eliya 7–8th, shared mountain base 9–10th, Udawalawe 11th, Unawatuna for Apostolos 12–14th, Sinharaja 15th, airport area 16th.</span></label>
-<label for="todo-guides-together-diy"><input id="todo-guides-together-diy" type="checkbox"/><span data-edit-id="todo-guides-together-diy-text">Check the train/bus connections and hike routes yourselves. Local monument guides are optional tours you can arrange at the sites. For Sinharaja, budget for an approved local forest guide and confirm current entry rules directly at the gate.</span></label>
+<label for="todo-guides-together-diy"><input id="todo-guides-together-diy" type="checkbox"/><span data-edit-id="todo-guides-together-diy-text">Check the train connections and hike routes yourselves. Local monument guides are optional tours you can arrange at the sites. For Sinharaja, budget for an approved local forest guide and confirm current entry rules directly at the gate.</span></label>
 <label for="todo-diving-together-diy"><input id="todo-diving-together-diy" type="checkbox"/><span data-edit-id="todo-diving-together-diy-text">Choose a local dive centre for Apostolos’s proposed 13 December afternoon session. Confirm the buddy, boat, equipment, profiles, sea conditions and finish time directly. Maria has no diving scheduled.</span></label>
-<label for="todo-safari-together-diy"><input id="todo-safari-together-diy" type="checkbox"/><span data-edit-id="todo-safari-together-diy-text">Arrange the 11 December safari locally for both travellers: a jeep and its driver, entry permits and any park-required staff. Separately choose buses or a one-off car to reach Udawalawe and book that night’s room.</span></label>
-<label for="todo-airport-together-diy"><input id="todo-airport-together-diy" type="checkbox"/><span data-edit-id="todo-airport-together-diy-text">Keep Maria’s 12 December airport target at 16:00 for her 20:05 flight; a one-off direct car is practical for this deadline. On 16 December, recheck Deniyaya → Colombo and airport-bus connections. On the 17th reach CMB by 16:00 for Apostolos’s 20:05 flight.</span></label>
+<label for="todo-safari-together-diy"><input id="todo-safari-together-diy" type="checkbox"/><span data-edit-id="todo-safari-together-diy-text">Arrange the 11 December safari locally for both travellers: a jeep and its driver, entry permits and any park-required staff. Separately choose a one-off car to reach Udawalawe and book that night’s room.</span></label>
+<label for="todo-airport-together-diy"><input id="todo-airport-together-diy" type="checkbox"/><span data-edit-id="todo-airport-together-diy-text">Keep Maria’s 12 December airport target at 16:00 for her 20:05 flight; a one-off direct car is practical for this deadline. On 16 December, recheck Deniyaya → Colombo and airport connections. On the 17th reach CMB by 16:00 for Apostolos’s 20:05 flight.</span></label>
 <label for="todo-packing"><input id="todo-packing" type="checkbox"/><span><strong data-edit-id="todo-packing-2">Pack for temples, wet trails and diving.</strong><span data-edit-id="todo-packing-1"> Covered-leg/shoulder clothing, easy-off footwear, grippy walking shoes,
                 rain layer, a warm highland layer, sun protection, insect repellent, charging kit and dive certification
                 details. Check insurance covers the planned hiking and diving.</span></span></label>
@@ -2652,40 +2808,40 @@
   </script>
   <script>
     const points = [
-      ['1 · CMB arrival', '5 Dec · together · immigration and transfer', 7.1804, 79.8841, '✈'],
-      ['2 · Sigiriya', 'Booked Palitha Homestay 5–6 Dec; fortress visit on the 6th before Kandy', 7.957, 80.7603, '🏛'],
-      ['3 · Dambulla', 'Not scheduled in the direct Polonnaruwa arrival route', 7.856, 80.649, '🏛'],
-      ['4 · Kandy', '6 Dec · Temple of the Tooth and Kandy overnight', 7.2936, 80.6413, '🏛'],
-      ['5 · Nuwara Eliya', '7–9 Dec · proposed overnight base; hotel unselected', 6.9497, 80.7891, '🛏'],
-      ['6 · Horton Plains', '8 Dec · shared hike pending · 3–4 hours', 6.802, 80.807, '🥾'],
-      ['7 · Ella', '9 Dec · shared bridge visit; 9–10 Dec shared base if Ella Rock is selected', 6.8667, 81.0466, '🥾'],
-      ['8 · Haputale', '9–10 Dec · shared base if Stage 13 is selected; hike on the 10th', 6.768, 80.958, '🥾'],
-      ['9 · Udawalawe', '11 Dec · shared safari and overnight for both travellers', 6.438, 80.889, '🐘'],
-      ['10 · Ahangama', 'Alternative coast area · not the scheduled base', 5.974, 80.363, '🛏'],
-      ['11 · Unawatuna', 'Apostolos: 12–14 Dec base, dives 13 Dec; Maria has no diving scheduled', 6.01, 80.249, '🤿'],
-      ['12 · Galle', '14 Dec · independent Fort visit · 3–5 hours', 6.0269, 80.217, '🏛'],
-      ['13 · Negombo', '16 Dec · proposed airport-area stay', 7.211, 79.835, '🛏'],
-      ['14 · CMB departure', 'Maria 12 Dec 20:05; Apostolos 17 Dec 20:05 · CMB target 16:00 for both', 7.1804, 79.8841, '✈'],
-      ['Required · Polonnaruwa', '5 Dec · required three-hour afternoon visit before Sigiriya overnight; driver must confirm arrival and access', 7.9403, 81.0188, '🏛'],
-      ['Optional · Colombo culture', '16 Dec · bus connection city only; no sightseeing stop planned', 6.91, 79.86, '🏛'],
-      ['Optional · Mirissa whale watching', 'Not included in the relaxed itinerary; no boat departure scheduled', 5.947, 80.451, '🐋'],
-      ['Ella Rock', 'Primary hike on 10 Dec if selected; both travellers use the same base', 6.8550355, 81.0523841, '🥾'],
-      ['St Catherine · Stage 13 finish', 'Point-to-point hike finish; arrange your own local pickup back to Haputale', 6.7960434, 81.0112718, '🥾']
+      ['1 · CMB arrival', '5 Dec · together · immigration and transfer', 7.1804, 79.8841, 'i-plane'],
+      ['2 · Sigiriya', 'Booked Palitha Homestay 5–6 Dec; fortress visit on the 6th before Kandy', 7.957, 80.7603, 'i-landmark'],
+      ['3 · Dambulla', 'Not scheduled in the direct Polonnaruwa arrival route', 7.856, 80.649, 'i-landmark'],
+      ['4 · Kandy', '6 Dec · Temple of the Tooth and Kandy overnight', 7.2936, 80.6413, 'i-landmark'],
+      ['5 · Nuwara Eliya', '7–9 Dec · proposed overnight base; hotel unselected', 6.9497, 80.7891, 'i-bed'],
+      ['6 · Horton Plains', '8 Dec · shared hike pending · 3–4 hours', 6.802, 80.807, 'i-mountain'],
+      ['7 · Ella', '9 Dec · shared bridge visit; 9–10 Dec shared base if Ella Rock is selected', 6.8667, 81.0466, 'i-mountain'],
+      ['8 · Haputale', '9–10 Dec · shared base if Stage 13 is selected; hike on the 10th', 6.768, 80.958, 'i-mountain'],
+      ['9 · Udawalawe', '11 Dec · shared safari and overnight for both travellers', 6.438, 80.889, 'i-paw'],
+      ['10 · Ahangama', 'Alternative coast area · not the scheduled base', 5.974, 80.363, 'i-bed'],
+      ['11 · Unawatuna', 'Apostolos: 12–14 Dec base, dives 13 Dec; Maria has no diving scheduled', 6.01, 80.249, 'i-dive'],
+      ['12 · Galle', '14 Dec · independent Fort visit · 3–5 hours', 6.0269, 80.217, 'i-landmark'],
+      ['13 · Negombo', '16 Dec · proposed airport-area stay', 7.211, 79.835, 'i-bed'],
+      ['14 · CMB departure', 'Maria 12 Dec 20:05; Apostolos 17 Dec 20:05 · CMB target 16:00 for both', 7.1804, 79.8841, 'i-plane'],
+      ['Required · Polonnaruwa', '5 Dec · required three-hour afternoon visit before Sigiriya overnight; driver must confirm arrival and access', 7.9403, 81.0188, 'i-landmark'],
+      ['Optional · Colombo culture', '16 Dec · connection city only; no sightseeing stop planned', 6.91, 79.86, 'i-landmark'],
+      ['Optional · Mirissa whale watching', 'Not included in the relaxed itinerary; no boat departure scheduled', 5.947, 80.451, 'i-fish'],
+      ['Ella Rock', 'Primary hike on 10 Dec if selected; both travellers use the same base', 6.8550355, 81.0523841, 'i-mountain'],
+      ['St Catherine · Stage 13 finish', 'Point-to-point hike finish; arrange your own local pickup back to Haputale', 6.7960434, 81.0112718, 'i-mountain']
     ];
     let mainMap, routeLayers;
     const dailyMaps = new Map();
     const routePoints = [...points,
-    ['Athens ATH', '4 Dec · 14:00 departure', 37.9364, 23.9445, '✈'],
-    ['Mumbai BOM', '5 Dec · 00:35 arrival', 19.0896, 72.8656, '✈'],
-    ['Hikkaduwa', 'Optional alternative dive area', 6.14, 80.10, '🤿'],
-      ['Nine Arch Bridge', '9 Dec · shared afternoon visit', 6.8769, 81.0608, '🏛'],
-      ['Nanu Oya station', '9 Dec · conditional shared train boarding', 6.9416, 80.7433, '🚆'],
-      ['Demodara station', '9 Dec · conditional train arrival after crossing Nine Arch Bridge', 6.9005, 81.0597, '🚆'],
-      ['Temple of the Tooth', '6 Dec · Kandy evening visit; confirm access', 7.2936, 80.6413, '🏛'],
-      ['Labookellie tea country', '7 Dec · tea-estate visit; confirm the stop locally', 7.0264, 80.7033, '🍃'],
-      ['Sinharaja · Deniyaya/Pitadeniya access area', '15 Dec · forest visit and overnight; use the actual gate/accommodation location for navigation', 6.366, 80.485, '🌳'],
-      ['Deniyaya bus stand', '16 Dec · published Colombo bus option, recheck locally', 6.3424, 80.5583, '🚌'],
-      ['Matara bus stand', 'Public-transport change for Deniyaya, check the boarding stand locally', 5.9484, 80.5353, '🚌']
+    ['Athens ATH', '4 Dec · 14:00 departure', 37.9364, 23.9445, 'i-plane'],
+    ['Mumbai BOM', '5 Dec · 00:35 arrival', 19.0896, 72.8656, 'i-plane'],
+    ['Hikkaduwa', 'Optional alternative dive area', 6.14, 80.10, 'i-dive'],
+      ['Nine Arch Bridge', '9 Dec · shared afternoon visit', 6.8769, 81.0608, 'i-landmark'],
+      ['Nanu Oya station', '9 Dec · conditional shared train boarding', 6.9416, 80.7433, 'i-train'],
+      ['Demodara station', '9 Dec · conditional train arrival after crossing Nine Arch Bridge', 6.9005, 81.0597, 'i-train'],
+      ['Temple of the Tooth', '6 Dec · Kandy evening visit; confirm access', 7.2936, 80.6413, 'i-landmark'],
+      ['Labookellie tea country', '7 Dec · tea-estate visit; confirm the stop locally', 7.0264, 80.7033, 'i-leaf'],
+      ['Sinharaja · Deniyaya/Pitadeniya access area', '15 Dec · forest visit and overnight; use the actual gate/accommodation location for navigation', 6.366, 80.485, 'i-tree'],
+      ['Deniyaya', '16 Dec · onward Colombo transfer, recheck locally', 6.3424, 80.5583, 'i-pin'],
+      ['Matara', 'Possible change point for Deniyaya, check locally', 5.9484, 80.5353, 'i-pin']
     ];
     const position = i => [routePoints[i][2], routePoints[i][3]];
     function dailyRoutes(day, hike, transport = 'road') {
@@ -2705,8 +2861,8 @@
         case 12: return [r([8, 13], maria, 'Maria · Udawalawe to CMB; target 16:00 for 20:05 flight'), r([8, 10], apostolos, 'Apostolos · coast transfer after shared safari overnight')];
         case 13: return [r([10], apostolos, 'Apostolos · local afternoon diving, arranged directly')];
         case 14: return [r([10, 11, 10], apostolos, 'Apostolos · independent Galle Fort visit and return')];
-        case 15: return [r([10, 28, 27], apostolos, 'Apostolos · one-off ride to Sinharaja, forest walk and overnight'), r([10, 29, 28, 27], apostolos, 'Bus alternative via Matara and Deniyaya; allow extra time and move the walk if late', true)];
-        case 16: return [r([27, 28, 15, 13, 12], apostolos, 'Apostolos · local ride, Deniyaya–Colombo bus, airport bus and airport-area overnight'), r([27, 12], apostolos, 'One-off direct car alternative if the bus or forest timing changes', true)];
+        case 15: return [r([10, 28, 27], apostolos, 'Apostolos · one-off ride to Sinharaja, forest walk and overnight'), r([10, 29, 28, 27], apostolos, 'Coastal route via Matara and Deniyaya; allow extra time and move the walk if late', true)];
+        case 16: return [r([27, 28, 15, 13, 12], apostolos, 'Apostolos · local ride, Deniyaya–Colombo transfer and airport-area overnight'), r([27, 12], apostolos, 'One-off direct car alternative if the forest timing changes', true)];
         case 17: return [r([12, 13], apostolos, 'Apostolos · airport-area accommodation to CMB; target arrival 16:00 for 20:05 flight')];
         default: return [];
       }
@@ -2746,7 +2902,7 @@
       const tiles = () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', updateWhenIdle: true, keepBuffer: 1 });
       tiles().addTo(mainMap); routeLayers = L.layerGroup().addTo(mainMap);
       for (const point of [...points, routePoints[27]]) {
-        const marker = L.marker([point[2], point[3]], { icon: L.divIcon({ className: 'activity-marker', html: '<span style="background:white;border:1px solid #146c61;border-radius:50%;padding:4px">' + point[4] + '</span>', iconSize: [28, 28] }) }).addTo(mainMap);
+        const marker = L.marker([point[2], point[3]], { icon: L.divIcon({ className: 'activity-marker', html: '<span style="background:white;border:1px solid #146c61;border-radius:50%;padding:4px;line-height:0"><svg class="icon" style="width:14px;height:14px;display:block"><use href="#' + point[4] + '"/></svg></span>', iconSize: [28, 28] }) }).addTo(mainMap);
         const box = document.createElement('div'), heading = document.createElement('strong'), body = document.createElement('p'), a = document.createElement('a');
         heading.textContent = point[0]; body.textContent = point[1]; a.textContent = 'Navigation ↗'; a.target = '_blank'; a.rel = 'noopener';
         a.href = 'https://www.google.com/maps/search/?api=1&query=' + point[2] + ',' + point[3]; box.append(heading, body, a); marker.bindPopup(box);
@@ -3149,6 +3305,90 @@
   }
 })();
 // End destination photo previews.
+
+// Day weather forecasts.
+(() => {
+  const dayWeather = {
+    4: { name: 'Athens departure', latitude: 37.9361, longitude: 23.9464, date: '2026-12-04' },
+    5: { name: 'Sigiriya', latitude: 7.957, longitude: 80.7603, date: '2026-12-05' },
+    6: { name: 'Kandy', latitude: 7.2936, longitude: 80.6413, date: '2026-12-06' },
+    7: { name: 'Nuwara Eliya', latitude: 6.9497, longitude: 80.7891, date: '2026-12-07' },
+    8: { name: 'Horton Plains', latitude: 6.802, longitude: 80.807, date: '2026-12-08' },
+    9: { name: 'Ella', latitude: 6.8667, longitude: 81.0466, date: '2026-12-09' },
+    10: { name: 'Haputale', latitude: 6.768, longitude: 80.958, date: '2026-12-10' },
+    11: { name: 'Udawalawe', latitude: 6.438, longitude: 80.889, date: '2026-12-11' },
+    12: { name: 'Unawatuna', latitude: 6.01, longitude: 80.249, date: '2026-12-12' },
+    13: { name: 'Unawatuna', latitude: 6.01, longitude: 80.249, date: '2026-12-13' },
+    14: { name: 'Galle', latitude: 6.0269, longitude: 80.217, date: '2026-12-14' },
+    15: { name: 'Sinharaja', latitude: 6.3424, longitude: 80.5583, date: '2026-12-15' },
+    16: { name: 'Negombo', latitude: 7.211, longitude: 79.835, date: '2026-12-16' },
+    17: { name: 'Negombo', latitude: 7.211, longitude: 79.835, date: '2026-12-17' }
+  };
+  const describe = code => {
+    if (code === 0) return ['i-sun', 'Clear'];
+    if (code === 1) return ['i-sun-cloud', 'Mostly clear'];
+    if (code === 2) return ['i-sun-cloud', 'Partly cloudy'];
+    if (code === 3) return ['i-cloud', 'Overcast'];
+    if (code === 45 || code === 48) return ['i-fog', 'Fog'];
+    if (code >= 51 && code <= 57) return ['i-drizzle', 'Drizzle'];
+    if (code >= 61 && code <= 67) return ['i-rain', 'Rain'];
+    if (code >= 71 && code <= 77) return ['i-snow', 'Snow'];
+    if (code >= 80 && code <= 82) return ['i-rain', 'Showers'];
+    if (code === 85 || code === 86) return ['i-snow', 'Snow showers'];
+    if (code >= 95) return ['i-thunder', 'Thunderstorm'];
+    return ['i-thermo', 'Variable'];
+  };
+  const iconMarkup = id => '<svg aria-hidden="true" class="icon"><use href="#' + id + '"/></svg>';
+  const slots = [['Morning', 5, 12], ['Midday', 12, 18], ['Evening', 18, 24]];
+  const unavailable = (button, message) => {
+    button.querySelector('.weather-icon').innerHTML = iconMarkup('i-calendar');
+    button.querySelector('.weather-summary').textContent = message;
+  };
+  const render = (button, detail, config, data) => {
+    const daily = data.daily, hourly = data.hourly;
+    const [icon, label] = describe(daily.weather_code[0]);
+    const max = Math.round(daily.temperature_2m_max[0]);
+    const min = Math.round(daily.temperature_2m_min[0]);
+    const rain = daily.precipitation_probability_max[0];
+    button.querySelector('.weather-icon').innerHTML = iconMarkup(icon);
+    button.querySelector('.weather-summary').textContent = label + ' · ' + max + '°/' + min + '°' + (rain == null ? '' : ' · rain ' + rain + '%');
+    const parts = ['<p><strong>' + config.name + ' · ' + config.date.slice(8) + ' Dec</strong> · ' + label + ', high ' + max + '°, low ' + min + '°' + (rain == null ? '' : ', peak rain risk ' + rain + '%') + ', wind up ' + Math.round(daily.wind_speed_10m_max[0]) + ' km/h.</p><div class="weather-slots">'];
+    for (const [name, from, to] of slots) {
+      const window = [];
+      for (let i = 0; i < hourly.time.length; i++) {
+        const hour = Number(hourly.time[i].slice(11, 13));
+        if (hour >= from && hour < to) window.push(i);
+      }
+      if (!window.length) continue;
+      const temps = window.map(i => hourly.temperature_2m[i]);
+      const rains = window.map(i => hourly.precipitation_probability[i]).filter(value => value != null);
+      const [slotIcon, slotLabel] = describe(hourly.weather_code[window[0]]);
+      const slotRain = rains.length ? Math.max(...rains) : null;
+      parts.push('<div class="weather-slot"><strong><svg aria-hidden="true" class="icon"><use href="#' + slotIcon + '"/></svg> ' + name + '</strong><p>' + slotLabel + ' · ' + Math.round(Math.min(...temps)) + '°–' + Math.round(Math.max(...temps)) + '°' + (slotRain == null ? '' : ' · rain ' + slotRain + '%') + '</p></div>');
+    }
+    parts.push('</div>');
+    detail.innerHTML = parts.join('');
+  };
+  for (const button of document.querySelectorAll('[data-weather-day]')) {
+    const day = Number(button.dataset.weatherDay);
+    const config = dayWeather[day];
+    if (!config) continue;
+    const detail = document.getElementById('weather-detail-' + day);
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!open));
+      detail.hidden = open;
+    });
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + config.latitude + '&longitude=' + config.longitude + '&start_date=' + config.date + '&end_date=' + config.date + '&timezone=auto&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=temperature_2m,precipitation_probability,weather_code')
+      .then(response => response.json())
+      .then(data => {
+        if (data.error || !data.daily) throw new Error(data.reason || 'forecast unavailable');
+        render(button, detail, config, data);
+      })
+      .catch(() => unavailable(button, 'Forecast available closer to the date'));
+  }
+})();
+// End day weather forecasts.
   </script>
 </body>
 
