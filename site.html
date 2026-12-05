@@ -120,6 +120,58 @@
       letter-spacing: .05em
     }
 
+    .weather-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+      padding: 3px 10px;
+      background: #e7f4ef;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font: inherit;
+      font-size: 12px;
+      color: inherit;
+      cursor: pointer
+    }
+
+    .weather-toggle:hover {
+      background: #dcefe7
+    }
+
+    .weather-icon {
+      font-size: 15px;
+      line-height: 1
+    }
+
+    .weather-detail {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      background: #f4f9f7;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px
+    }
+
+    .weather-detail p {
+      margin: 2px 0
+    }
+
+    .weather-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    .weather-slot {
+      flex: 1 1 140px;
+      padding: 6px 8px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px
+    }
+
     .stop p {
       margin: 4px 0
     }
@@ -1204,7 +1256,7 @@
         <h2 data-edit-id="itinerary-1">Day-by-day working itinerary</h2>
         <p class="sub" data-edit-id="itinerary-2-diy">Independent trip · organise each journey yourselves. Use trains, one-off rides and local guides at sights only when wanted or required for entry. The time blocks are planning windows, not a managed tour schedule.</p>
         <div class="stop" data-date="4" data-thread="dec-4">
-          <div class="date">4 DEC · Together</div>
+          <div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="4" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-4"></div>4 DEC · Together</div>
           <h3 data-edit-id="dec-4-1">Athens → Mumbai</h3>
           <p class="sub" data-edit-id="dec-4-2">Supplied outbound flight · Overnight flight/transit</p>
           <div class="stop-map">
@@ -1226,7 +1278,7 @@
           </div>
         </div>
         <div class="stop" data-date="5" data-thread="dec-5">
-<div class="date">5 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="5" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-5"></div>5 DEC · Together</div>
 <h3 data-edit-id="dec-5-1-arrival">Airport → Polonnaruwa → Sigiriya</h3>
 <p class="sub" data-edit-id="dec-5-2-arrival">Proposed activities · Overnight Sigiriya · arrival-day sightseeing</p><p class="warn" data-edit-id="palitha-confirmed-booking">Booked · Palitha Homestay, Sigiriya · 5–6 December 2026 · 1 night · Standard Triple Room · approximately €19.28 total, as supplied. Check-in/out times, payment and cancellation terms have not been provided.</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Bandaranaike+International+Airport&amp;destination=Sigiriya&amp;waypoints=Polonnaruwa&amp;travelmode=driving" rel="noopener" target="_blank">Airport → Polonnaruwa → Sigiriya</a></div>
@@ -1289,7 +1341,7 @@
 </div>
 </div>
 <div class="stop" data-date="6" data-thread="dec-6">
-<div class="date">6 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="6" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-6"></div>6 DEC · Together</div>
 <h3 data-edit-id="dec-6-1-arrival">Sigiriya → Kandy · Temple of the Tooth</h3>
 <p class="sub" data-edit-id="dec-6-2-arrival">Proposed activities · Overnight Kandy</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Sigiriya&amp;destination=Temple+of+the+Tooth+Kandy&amp;travelmode=driving" rel="noopener" target="_blank">Sigiriya → Kandy · allow 3–4 h with breaks</a></div>
@@ -1336,7 +1388,7 @@
 </div>
 </div>
 <div class="stop" data-date="7" data-thread="dec-7">
-<div class="date">7 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="7" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-7"></div>7 DEC · Together</div>
 <h3 data-edit-id="dec-7-1-arrival">Kandy → tea estate → Nuwara Eliya</h3>
 <p class="sub" data-edit-id="dec-7-2-arrival">Proposed activities · Labookellie tea visit · Overnight Nuwara Eliya</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kandy&amp;destination=Nuwara+Eliya&amp;waypoints=Damro+Labookellie+Tea+Centre&amp;travelmode=driving" rel="noopener" target="_blank">Kandy → Labookellie → Nuwara Eliya</a></div>
@@ -1383,7 +1435,7 @@
 </div>
 </div>
 <div class="stop" data-date="8" data-thread="dec-8">
-<div class="date">8 DEC · Together · Maria to confirm</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="8" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-8"></div>8 DEC · Together · Maria to confirm</div>
 <h3 data-edit-id="dec-8-1">Horton Plains · World’s End</h3>
 <p class="sub" data-edit-id="dec-8-2">Proposed activities · Overnight Nuwara Eliya</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Nuwara+Eliya&amp;destination=Horton+Plains+National+Park&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Nuwara Eliya → Horton Plains (1.5–2 h each way)</a><a href="#hiking">🥾
@@ -1484,7 +1536,7 @@
 </div>
 </div>
 <div class="stop" data-date="9" data-thread="dec-9">
-<div class="date">9 DEC · Together</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="9" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-9"></div>9 DEC · Together</div>
 <h3>Ella and Nine Arch Bridge · shared mountain base</h3>
 <p class="sub">Overnight together: Haputale for Stage 13 or Ella for Ella Rock</p>
 <div class="travel-links"><a href="#hiking">Together: Ella, Nine Arch Bridge and selected mountain base</a></div>
@@ -1531,7 +1583,7 @@
 </div>
 </div>
 <div class="stop" data-date="10" data-thread="dec-10">
-<div class="date">10 DEC · Shared mountain base</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="10" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-10"></div>10 DEC · Shared mountain base</div>
 <h3>One primary hike · same mountain base</h3>
 <p class="sub">No coast transfer or diving for Maria; stay in the selected mountain base</p>
 <div class="travel-links"><a href="#hiking">One primary hike from the shared mountain base</a></div>
@@ -1629,7 +1681,7 @@
 </div>
 </div>
 <div class="stop" data-date="11" data-thread="dec-11">
-<div class="date">11 DEC · Together for safari</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="11" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-11"></div>11 DEC · Together for safari</div>
 <h3>Shared safari · Udawalawe overnight</h3>
 <p class="sub">Together from the mountains to Udawalawe · shared safari and overnight</p>
 <div class="travel-links"><a href="#practical">Together: mountains → Udawalawe safari</a></div>
@@ -1709,7 +1761,7 @@
 </div>
 </div>
 <div class="stop" data-date="12" data-thread="dec-12">
-<div class="date">12 DEC · Separate journeys</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="12" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-12"></div>12 DEC · Separate journeys</div>
 <h3>Maria flies home · Apostolos transfers to the
             coast</h3>
 <p class="sub">Proposed
@@ -1820,7 +1872,7 @@
 </div>
 </div>
 <div class="stop" data-date="13" data-thread="dec-13">
-<div class="date">13 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="13" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-13"></div>13 DEC · Apostolos</div>
 <h3 data-edit-id="diy-moved-13-0-diy">Unawatuna · afternoon diving</h3>
 <p class="sub" data-edit-id="diy-moved-13-1-diy">Independent day · choose a local dive centre directly</p>
 <div class="travel-links"><a href="#diving">Choose a local dive centre · nothing booked</a></div>
@@ -1897,7 +1949,7 @@
 </div>
 </div>
 <div class="stop" data-date="14" data-thread="dec-14">
-<div class="date">14 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="14" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-14"></div>14 DEC · Apostolos</div>
 <h3 data-edit-id="diy-moved-14-0-diy">Galle Fort · explore independently</h3>
 <p class="sub" data-edit-id="diy-moved-14-1-diy">Walk the Fort yourself · optional local guide if wanted · return to Unawatuna</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Unawatuna&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Unawatuna → Galle (15–30 min each way)</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Ahangama&amp;destination=Galle+Fort&amp;travelmode=driving" rel="noopener" target="_blank">🚗 Ahangama → Galle (40–60 min each way)</a><a href="#practical">🚶 Galle
@@ -1979,7 +2031,7 @@
 </div>
 </div>
 <div class="stop" data-date="15" data-thread="dec-15">
-<div class="date">15 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="15" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-15"></div>15 DEC · Apostolos</div>
 <h3 data-edit-id="diy-moved-15-0-diy">Sinharaja rainforest · Deniyaya/Pitadeniya side</h3>
 <p class="sub" data-edit-id="diy-moved-15-1-diy">Independent rainforest visit · overnight near the chosen forest entrance</p>
 <div class="travel-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sinharaja+Pitadeniya+Entrance" rel="noopener" target="_blank">Check the Pitadeniya access point</a></div>
@@ -2007,7 +2059,7 @@
 </div>
 </div>
 <div class="stop" data-date="16" data-thread="dec-16">
-<div class="date">16 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="16" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-16"></div>16 DEC · Apostolos</div>
 <h3 data-edit-id="dec-16-1-diy">Sinharaja → Colombo → airport area</h3>
 <p class="sub" data-edit-id="dec-16-2-diy">Independent return journey · overnight near CMB before the 17 December flight</p>
 <div class="travel-links"><a href="#flights">17 December flight · airport target 16:00</a></div>
@@ -2047,7 +2099,7 @@
 </div>
 </div>
 <div class="stop" data-date="17" data-thread="dec-17">
-<div class="date">17 DEC · Apostolos</div>
+<div class="date"><button aria-expanded="false" class="weather-toggle" data-weather-day="17" type="button"><span aria-hidden="true" class="weather-icon">⏳</span><span class="weather-summary">Loading forecast…</span></button><div class="weather-detail" hidden id="weather-detail-17"></div>17 DEC · Apostolos</div>
 <h3 data-edit-id="dec-17-1">Colombo → Delhi → Athens</h3>
 <p class="sub" data-edit-id="dec-17-2">Supplied return tickets · CMB 20:05 · Athens arrival 18 Dec 11:55</p>
 <div class="travel-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Negombo&amp;destination=Colombo+Bandaranaike+Airport&amp;travelmode=driving" rel="noopener" target="_blank">Accommodation → CMB (allow up to 90 min)</a><a href="#flights">✈ CMB → DEL
@@ -3205,6 +3257,89 @@
   }
 })();
 // End destination photo previews.
+
+// Day weather forecasts.
+(() => {
+  const dayWeather = {
+    4: { name: 'Athens departure', latitude: 37.9361, longitude: 23.9464, date: '2026-12-04' },
+    5: { name: 'Sigiriya', latitude: 7.957, longitude: 80.7603, date: '2026-12-05' },
+    6: { name: 'Kandy', latitude: 7.2936, longitude: 80.6413, date: '2026-12-06' },
+    7: { name: 'Nuwara Eliya', latitude: 6.9497, longitude: 80.7891, date: '2026-12-07' },
+    8: { name: 'Horton Plains', latitude: 6.802, longitude: 80.807, date: '2026-12-08' },
+    9: { name: 'Ella', latitude: 6.8667, longitude: 81.0466, date: '2026-12-09' },
+    10: { name: 'Haputale', latitude: 6.768, longitude: 80.958, date: '2026-12-10' },
+    11: { name: 'Udawalawe', latitude: 6.438, longitude: 80.889, date: '2026-12-11' },
+    12: { name: 'Unawatuna', latitude: 6.01, longitude: 80.249, date: '2026-12-12' },
+    13: { name: 'Unawatuna', latitude: 6.01, longitude: 80.249, date: '2026-12-13' },
+    14: { name: 'Galle', latitude: 6.0269, longitude: 80.217, date: '2026-12-14' },
+    15: { name: 'Sinharaja', latitude: 6.3424, longitude: 80.5583, date: '2026-12-15' },
+    16: { name: 'Negombo', latitude: 7.211, longitude: 79.835, date: '2026-12-16' },
+    17: { name: 'Negombo', latitude: 7.211, longitude: 79.835, date: '2026-12-17' }
+  };
+  const describe = code => {
+    if (code === 0) return ['☀️', 'Clear'];
+    if (code === 1) return ['🌤️', 'Mostly clear'];
+    if (code === 2) return ['⛅', 'Partly cloudy'];
+    if (code === 3) return ['☁️', 'Overcast'];
+    if (code === 45 || code === 48) return ['🌫️', 'Fog'];
+    if (code >= 51 && code <= 57) return ['🌦️', 'Drizzle'];
+    if (code >= 61 && code <= 67) return ['🌧️', 'Rain'];
+    if (code >= 71 && code <= 77) return ['🌨️', 'Snow'];
+    if (code >= 80 && code <= 82) return ['🌧️', 'Showers'];
+    if (code === 85 || code === 86) return ['🌨️', 'Snow showers'];
+    if (code >= 95) return ['⛈️', 'Thunderstorm'];
+    return ['🌡️', 'Variable'];
+  };
+  const slots = [['Morning', 5, 12], ['Midday', 12, 18], ['Evening', 18, 24]];
+  const unavailable = (button, message) => {
+    button.querySelector('.weather-icon').textContent = '🗓️';
+    button.querySelector('.weather-summary').textContent = message;
+  };
+  const render = (button, detail, config, data) => {
+    const daily = data.daily, hourly = data.hourly;
+    const [icon, label] = describe(daily.weather_code[0]);
+    const max = Math.round(daily.temperature_2m_max[0]);
+    const min = Math.round(daily.temperature_2m_min[0]);
+    const rain = daily.precipitation_probability_max[0];
+    button.querySelector('.weather-icon').textContent = icon;
+    button.querySelector('.weather-summary').textContent = label + ' · ' + max + '°/' + min + '°' + (rain == null ? '' : ' · rain ' + rain + '%');
+    const parts = ['<p><strong>' + config.name + ' · ' + config.date.slice(8) + ' Dec</strong> · ' + label + ', high ' + max + '°, low ' + min + '°' + (rain == null ? '' : ', peak rain risk ' + rain + '%') + ', wind up ' + Math.round(daily.wind_speed_10m_max[0]) + ' km/h.</p><div class="weather-slots">'];
+    for (const [name, from, to] of slots) {
+      const window = [];
+      for (let i = 0; i < hourly.time.length; i++) {
+        const hour = Number(hourly.time[i].slice(11, 13));
+        if (hour >= from && hour < to) window.push(i);
+      }
+      if (!window.length) continue;
+      const temps = window.map(i => hourly.temperature_2m[i]);
+      const rains = window.map(i => hourly.precipitation_probability[i]).filter(value => value != null);
+      const [slotIcon, slotLabel] = describe(hourly.weather_code[window[0]]);
+      const slotRain = rains.length ? Math.max(...rains) : null;
+      parts.push('<div class="weather-slot"><strong>' + slotIcon + ' ' + name + '</strong><p>' + slotLabel + ' · ' + Math.round(Math.min(...temps)) + '°–' + Math.round(Math.max(...temps)) + '°' + (slotRain == null ? '' : ' · rain ' + slotRain + '%') + '</p></div>');
+    }
+    parts.push('</div>');
+    detail.innerHTML = parts.join('');
+  };
+  for (const button of document.querySelectorAll('[data-weather-day]')) {
+    const day = Number(button.dataset.weatherDay);
+    const config = dayWeather[day];
+    if (!config) continue;
+    const detail = document.getElementById('weather-detail-' + day);
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!open));
+      detail.hidden = open;
+    });
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + config.latitude + '&longitude=' + config.longitude + '&start_date=' + config.date + '&end_date=' + config.date + '&timezone=auto&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=temperature_2m,precipitation_probability,weather_code')
+      .then(response => response.json())
+      .then(data => {
+        if (data.error || !data.daily) throw new Error(data.reason || 'forecast unavailable');
+        render(button, detail, config, data);
+      })
+      .catch(() => unavailable(button, 'Forecast available closer to the date'));
+  }
+})();
+// End day weather forecasts.
   </script>
 </body>
 
