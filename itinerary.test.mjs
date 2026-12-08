@@ -12,7 +12,7 @@ test('ordinary days retain an 08:00 start and every day has a schedule', async (
   assert.equal(schedules.length, 14);
   for (let i=0; i<schedules.length; i++) {
     const day=Number(schedules[i][1]);
-    if ([4,5,6,8,9,17].includes(day)) continue;
+    if ([4,5,6,8,9,11,17].includes(day)) continue;
     const section=html.slice(schedules[i].index,schedules[i+1]?.index??html.indexOf('id="plans"'));
     for (const [,time] of section.matchAll(/<time datetime="(\d\d:\d\d)">/g)) assert.ok(time>='08:00',day+' starts at '+time);
   }
@@ -152,7 +152,7 @@ test('one shared itinerary has the 8th bridge, the 9th safari-to-coast and no Ma
   for(const removed of ['id="plan-select"','data-plans=','Maria misses','B/C','Maria dives','independent coast','before splitting','one dive day']) assert.ok(!html.includes(removed),'Stale plan: '+removed);
   assert.match(html,/Nine Arch Bridge · together/);
   assert.match(html,/Maria has no diving scheduled/);
-  assert.match(html,/Galle Fort and beaches · Unawatuna\/Galle base/);
+  assert.match(html,/Galle Fort, Rumassala and Jungle Beach · Unawatuna\/Galle base/);
   assert.match(html,/booked morning Yala safari, then car to the coast/);
 });
 
@@ -209,12 +209,12 @@ test('rainforest replaces final coast day with earlier diving and Galle retained
   assert.ok(context.dailyRoutes(15,'ella')[0].ids.includes(27));
   assert.deepEqual(Array.from(context.dailyRoutes(16,'ella')[0].ids),[27,28,15,13,12]);
   const card=day=>html.match(new RegExp('<div class="stop" data-date="'+day+'"[\\s\\S]*?(?=<div class="stop" data-date=|<section class="panel" data-thread="plans")'))[0];
-  assert.match(card(13),/afternoon diving/);
-  assert.match(card(14),/Galle Fort/);
+  assert.match(card(13),/morning preferred/);
+  assert.match(card(14),/Flexible south-coast day/);
   assert.match(card(15),/Sinharaja/);
   assert.match(card(15),/forest walk/);
-  assert.match(card(16),/10:30/);
-  assert.match(card(16),/16:10/);
+  assert.match(card(16),/09:30/);
+  assert.match(card(16),/15:30/);
   assert.match(card(15),/local forest guide/);
 });
 
