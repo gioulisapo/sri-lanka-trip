@@ -25,11 +25,15 @@ test('both hike choices keep shared bridge and safari routes before Maria flies'
   for(const hike of ['stage13','ella']) {
     const base=hike==='ella'?6:7;
     for(let day=4;day<=17;day++) assert.ok(context.dailyRoutes(day,hike).length,'Missing route '+day);
-    const bridgeDay=context.dailyRoutes(9,hike);
-    assert.equal(bridgeDay.length,1);
-    assert.ok(bridgeDay[0].ids.includes(22),'Shared Nine Arch Bridge visit');
-    assert.equal(bridgeDay[0].ids.at(-1),base);
-    for(const day of [9,10,11]) for(const route of context.dailyRoutes(day,hike)) assert.equal(route.color,'#146c61','Together on '+day);
+    const trainDay=context.dailyRoutes(8,hike,'train');
+    assert.equal(trainDay.length,1);
+    assert.ok(trainDay[0].ids.includes(22),'Shared Nine Arch Bridge crossing on the 8th');
+    assert.equal(trainDay[0].ids.at(-1),6,'Train ends in Ella');
+    assert.deepEqual(Array.from(context.dailyRoutes(8,hike,'road')[0].ids),[4,6],'Road fallback is direct');
+    const yala=context.dailyRoutes(9,hike);
+    assert.equal(yala.length,1);
+    assert.deepEqual(Array.from(yala[0].ids),[6,30],'Car from Ella to the Yala safari base');
+    for(const day of [8,9,10,11]) for(const route of context.dailyRoutes(day,hike)) assert.equal(route.color,'#146c61','Together on '+day);
     const safari=context.dailyRoutes(11,hike);
     assert.equal(safari.length,1);
     assert.deepEqual(Array.from(safari[0].ids),[base,8]);
@@ -155,14 +159,16 @@ test('one shared itinerary includes the bridge and safari with no Maria diving',
   assert.match(html,/Shared transfer to Udawalawe/);
 });
 
-test('shared scenic train option crosses Nine Arch Bridge before Demodara without changing the safari', async () => {
+test('shared scenic train on the 8th crosses Nine Arch Bridge; the road fallback stays direct', async () => {
   const html=await page(),context={};runInNewContext(mapScript(html),context);
   for(const hike of ['stage13','ella']) {
-    const train=context.dailyRoutes(9,hike,'train')[0];
+    const train=context.dailyRoutes(8,hike,'train')[0];
     assert.equal(train.color,'#146c61');
-    assert.deepEqual(Array.from(train.ids).slice(0,5),[4,23,6,22,24]);
-    assert.equal(train.ids.at(-1),hike==='ella'?6:7);
-    assert.ok(!context.dailyRoutes(9,hike,'road')[0].ids.includes(23));
+    assert.deepEqual(Array.from(train.ids),[4,23,22,6]);
+    const road=context.dailyRoutes(8,hike,'road')[0];
+    assert.deepEqual(Array.from(road.ids),[4,6]);
+    assert.ok(!road.ids.includes(23),'Road fallback skips Nanu Oya station');
+    assert.deepEqual(Array.from(context.dailyRoutes(9,hike)[0].ids),[6,30],'9th is the car to Yala');
     assert.equal(context.dailyRoutes(11,hike,'train')[0].ids.at(-1),8);
   }
   assert.match(html,/id="transport-select"/);
