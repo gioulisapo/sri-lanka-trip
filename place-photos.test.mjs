@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 const html = readFileSync('site.html', 'utf8');
 
 test('sightseeing rows have destination photos without changing editable text or meal rows', () => {
-  for (const key of ['sigiriya','polonnaruwa','horton','haputale','ella','udawalawe','galle']) {
+  for (const key of ['sigiriya','polonnaruwa','horton','bridge','yala','galle']) {
     assert.ok(html.includes('data-place-photo="'+key+'"'), 'Missing '+key+' photo');
   }
   assert.match(html, /<dialog[^>]*aria-labelledby="place-photo-title"/);
