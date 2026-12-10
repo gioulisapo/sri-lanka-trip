@@ -209,7 +209,11 @@ test('rainforest replaces final coast day with earlier diving and Galle retained
   assert.ok(context.dailyRoutes(15,'ella')[0].ids.includes(27));
   assert.deepEqual(Array.from(context.dailyRoutes(16,'ella')[0].ids),[27,28,15,13,12]);
   const card=day=>html.match(new RegExp('<div class="stop" data-date="'+day+'"[\\s\\S]*?(?=<div class="stop" data-date=|<section class="panel" data-thread="plans")'))[0];
-  assert.match(card(13),/morning preferred/);
+  assert.match(card(12),/Maria flies home/);
+  assert.match(card(12),/Dive session · Unawatuna reefs or Galle wreck exterior/);
+  assert.ok(!/Free morning at the coast/.test(card(12)));
+  assert.match(card(13),/free coast day after the dive/);
+  assert.match(card(13),/Diving is done on 12 December/);
   assert.match(card(14),/Flexible south-coast day/);
   assert.match(card(15),/Sinharaja/);
   assert.match(card(15),/forest walk/);
