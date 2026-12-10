@@ -12,7 +12,7 @@ test('ordinary days retain an 08:00 start and every day has a schedule', async (
   assert.equal(schedules.length, 14);
   for (let i=0; i<schedules.length; i++) {
     const day=Number(schedules[i][1]);
-    if ([4,5,6,8,9,11,17].includes(day)) continue;
+    if ([4,5,6,8,9,11,14,17].includes(day)) continue;
     const section=html.slice(schedules[i].index,schedules[i+1]?.index??html.indexOf('id="plans"'));
     for (const [,time] of section.matchAll(/<time datetime="(\d\d:\d\d)">/g)) assert.ok(time>='08:00',day+' starts at '+time);
   }
@@ -37,9 +37,10 @@ test('both hike choices keep the shared train, safari and coast routes before Ma
     assert.deepEqual(Array.from(context.dailyRoutes(11,hike)[0].ids),[11],'Coast day at Unawatuna/Galle');
     assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids[0]===11&&r.ids.at(-1)===13),'Maria coast to CMB');
     assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids.length===1&&r.ids[0]===11),'Apostolos stays at the coast');
-    assert.ok(context.dailyRoutes(13,hike).some(r=>r.ids.includes(11)),'Apostolos keeps diving from Unawatuna');
+    assert.ok(context.dailyRoutes(13,hike).some(r=>r.ids.includes(27)),'Apostolos reaches Sinharaja on the 13th');
+    assert.ok(context.dailyRoutes(15,hike).some(r=>r.ids.includes(10)),'Apostolos returns to the coast on the 15th');
     assert.ok(context.dailyRoutes(5,hike).some(r=>r.ids.includes(14)),'Polonnaruwa on arrival day');
-    assert.ok(context.dailyRoutes(14,hike).some(r=>r.ids.includes(12)),'Keep Galle');
+    assert.ok(context.dailyRoutes(10,hike)[0].ids.includes(12),'Keep Galle');
   }
 });
 
@@ -204,22 +205,21 @@ test('independent trip keeps one-off help where needed without bus references', 
 
 test('rainforest replaces final coast day with earlier diving and Galle retained', async () => {
   const html=await page(),context={};runInNewContext(mapScript(html),context);
-  assert.deepEqual(Array.from(context.dailyRoutes(13,'ella')[0].ids),[11]);
-  assert.deepEqual(Array.from(context.dailyRoutes(14,'ella')[0].ids),[11,12,11]);
-  assert.ok(context.dailyRoutes(15,'ella')[0].ids.includes(27));
-  assert.deepEqual(Array.from(context.dailyRoutes(16,'ella')[0].ids),[27,28,15,13,12]);
+  assert.deepEqual(Array.from(context.dailyRoutes(13,'ella')[0].ids),[10,28,27]);
+  assert.deepEqual(Array.from(context.dailyRoutes(14,'ella')[0].ids),[27]);
+  assert.deepEqual(Array.from(context.dailyRoutes(15,'ella')[0].ids),[27,28,10]);
+  assert.deepEqual(Array.from(context.dailyRoutes(16,'ella')[0].ids),[10,15,13,12]);
   const card=day=>html.match(new RegExp('<div class="stop" data-date="'+day+'"[\\s\\S]*?(?=<div class="stop" data-date=|<section class="panel" data-thread="plans")'))[0];
   assert.match(card(12),/Maria flies home/);
   assert.match(card(12),/Dive session · Unawatuna reefs or Galle wreck exterior/);
   assert.ok(!/Free morning at the coast/.test(card(12)));
-  assert.match(card(13),/free coast day after the dive/);
-  assert.match(card(13),/Diving is done on 12 December/);
-  assert.match(card(14),/Flexible south-coast day/);
-  assert.match(card(15),/Sinharaja/);
-  assert.match(card(15),/forest walk/);
-  assert.match(card(16),/09:30/);
-  assert.match(card(16),/15:30/);
-  assert.match(card(15),/local forest guide/);
+  assert.match(card(13),/Sinharaja rainforest/);
+  assert.match(card(13),/Sinharaja forest walk/);
+  assert.match(card(14),/full forest day/);
+  assert.match(card(14),/Morning forest walk/);
+  assert.match(card(15),/Return to the coast/);
+  assert.match(card(15),/buffer|retry/i);
+  assert.match(card(16),/Unawatuna → Colombo/);
 });
 
 test('first night is the user-confirmed Palitha Homestay booking', async () => {
