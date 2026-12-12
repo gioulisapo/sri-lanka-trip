@@ -60,9 +60,11 @@ test('transport control switches the 8 December train/road tracks and redraws th
 
 test('daily maps draw the day routes without captions', async () => {
   const html=await page(),rendered=[],control={value:'road'};
+  const markers=[];
   const context={document:{querySelector:()=>control},L:{
     polyline(coords){rendered.push(coords);return{addTo(){return this},bindPopup(){return this}}},
-    circleMarker(){return{addTo(){return this},bindPopup(){return this}}}
+    marker(latlng,options){markers.push({latlng,options});return{addTo(){return this},bindPopup(){return this}}},
+    divIcon(options){return options}
   }};
   runInNewContext(mapScript(html)+';globalThis.mapPoints=routePoints;',context);
   const view={day:9,layer:{clearLayers(){rendered.length=0}},map:{fitBounds(){}}};
@@ -72,6 +74,11 @@ test('daily maps draw the day routes without captions', async () => {
   view.day=10;context.drawDailyRoute(view);
   assert.ok(rendered.some(line=>line.some(p=>p[0]===context.mapPoints[12][2])),'Galle on the 10th');
   assert.ok(!rendered.some(line=>line.some(p=>p[0]===context.mapPoints[17][2]||p[0]===context.mapPoints[18][2])),'No hike tracks on the 10th');
+  assert.ok(markers.length>0,'daily stops render as icon markers');
+  assert.ok(markers.every(m=>m.options.icon.html.includes('route-marker-pin')),'each stop pin shows a shape');
+  assert.ok(markers.some(m=>m.options.icon.html.includes('i-paw')),'the Yala safari stop uses a paw shape');
+  assert.ok(markers.some(m=>m.options.icon.html.includes('i-landmark')),'the Galle stop uses a landmark shape');
+  assert.ok(html.includes('map-legend'),'the main map has a legend');
   assert.ok(!html.includes('daily-route-caption'));
 });
 
