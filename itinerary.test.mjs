@@ -31,17 +31,17 @@ test('both hike choices keep the shared train, safari and coast routes before Ma
     assert.deepEqual(Array.from(context.dailyRoutes(8,hike,'road')[0].ids),[4,6,30],'Road fallback then car to Yala');
     const yala=context.dailyRoutes(9,hike);
     assert.equal(yala.length,1);
-    assert.deepEqual(Array.from(yala[0].ids),[30,11],'Safari at the Yala base, then car to the coast');
+    assert.deepEqual(Array.from(yala[0].ids),[30,10],'Safari at the Yala base, then car to the coast');
     for(const day of [8,9,10,11]) for(const route of context.dailyRoutes(day,hike)) assert.equal(route.color,'#146c61','Together on '+day);
-    assert.deepEqual(Array.from(context.dailyRoutes(10,hike)[0].ids),[11,12,11],'Galle Fort day from the coast base');
-    assert.deepEqual(Array.from(context.dailyRoutes(11,hike)[0].ids),[11],'Coast day at Unawatuna/Galle');
-    assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids[0]===11&&r.ids.at(-1)===13),'Maria coast to CMB');
-    assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids[0]===11&&r.ids.at(-1)===27),'Apostolos reaches Sinharaja on the 12th');
+    assert.deepEqual(Array.from(context.dailyRoutes(10,hike)[0].ids),[10,11,10],'Galle Fort day from the coast base');
+    assert.deepEqual(Array.from(context.dailyRoutes(11,hike)[0].ids),[10],'Coast day at Unawatuna/Galle');
+    assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids[0]===10&&r.ids.at(-1)===13),'Maria coast to CMB');
+    assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids[0]===10&&r.ids.at(-1)===27),'Apostolos reaches Sinharaja on the 12th');
     assert.ok(context.dailyRoutes(13,hike).some(r=>r.ids.includes(27)),'Apostolos walks in Sinharaja on the 13th');
     assert.ok(context.dailyRoutes(14,hike).some(r=>r.ids.includes(29)),'Apostolos reaches Matara on the 14th');
     assert.ok(context.dailyRoutes(15,hike).some(r=>r.ids[0]===15&&r.ids.at(-1)===13),'Apostolos moves to the airport area on the 15th');
     assert.ok(context.dailyRoutes(5,hike).some(r=>r.ids.includes(14)),'Polonnaruwa on arrival day');
-    assert.ok(context.dailyRoutes(10,hike)[0].ids.includes(12),'Keep Galle');
+    assert.ok(context.dailyRoutes(10,hike)[0].ids.includes(11),'Keep Galle');
   }
 });
 
@@ -68,9 +68,9 @@ test('daily maps draw the day routes without captions', async () => {
   const view={day:9,layer:{clearLayers(){rendered.length=0}},map:{fitBounds(){}}};
   context.drawDailyRoute(view);
   assert.ok(rendered.some(line=>line.some(p=>p[0]===context.mapPoints[30][2])),'Yala base on the 9th');
-  assert.ok(rendered.some(line=>line.some(p=>p[0]===context.mapPoints[11][2])),'Coast base on the 9th');
+  assert.ok(rendered.some(line=>line.some(p=>p[0]===context.mapPoints[10][2])),'Coast base on the 9th');
   view.day=10;context.drawDailyRoute(view);
-  assert.ok(rendered.some(line=>line.some(p=>p[0]===context.mapPoints[12][2])),'Galle on the 10th');
+  assert.ok(rendered.some(line=>line.some(p=>p[0]===context.mapPoints[11][2])),'Galle on the 10th');
   assert.ok(!rendered.some(line=>line.some(p=>p[0]===context.mapPoints[17][2]||p[0]===context.mapPoints[18][2])),'No hike tracks on the 10th');
   assert.ok(!html.includes('daily-route-caption'));
 });
@@ -167,8 +167,8 @@ test('shared scenic train on the 8th crosses Nine Arch Bridge; the road fallback
     const road=context.dailyRoutes(8,hike,'road')[0];
     assert.deepEqual(Array.from(road.ids),[4,6,30]);
     assert.ok(!road.ids.includes(23),'Road fallback skips Nanu Oya station');
-    assert.deepEqual(Array.from(context.dailyRoutes(9,hike)[0].ids),[30,11],'9th is the safari, then the car to the coast');
-    assert.deepEqual(Array.from(context.dailyRoutes(11,hike,'train')[0].ids),[11],'11th is the coast day');
+    assert.deepEqual(Array.from(context.dailyRoutes(9,hike)[0].ids),[30,10],'9th is the safari, then the car to the coast');
+    assert.deepEqual(Array.from(context.dailyRoutes(11,hike,'train')[0].ids),[10],'11th is the coast day');
   }
   assert.match(html,/id="transport-select"/);
   assert.match(html,/Nanu Oya → Ella alone ends before Nine Arch Bridge/);
