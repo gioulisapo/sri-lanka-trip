@@ -38,7 +38,7 @@ test('both hike choices keep the shared train, safari and coast routes before Ma
     assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids[0]===11&&r.ids.at(-1)===13),'Maria coast to CMB');
     assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids.length===1&&r.ids[0]===11),'Apostolos stays at the coast');
     assert.ok(context.dailyRoutes(13,hike).some(r=>r.ids.includes(27)),'Apostolos reaches Sinharaja on the 13th');
-    assert.ok(context.dailyRoutes(15,hike).some(r=>r.ids.includes(10)),'Apostolos returns to the coast on the 15th');
+    assert.ok(context.dailyRoutes(15,hike).some(r=>r.ids.includes(29)),'Apostolos reaches Matara on the 15th');
     assert.ok(context.dailyRoutes(5,hike).some(r=>r.ids.includes(14)),'Polonnaruwa on arrival day');
     assert.ok(context.dailyRoutes(10,hike)[0].ids.includes(12),'Keep Galle');
   }
@@ -207,8 +207,8 @@ test('rainforest replaces final coast day with earlier diving and Galle retained
   const html=await page(),context={};runInNewContext(mapScript(html),context);
   assert.deepEqual(Array.from(context.dailyRoutes(13,'ella')[0].ids),[10,28,27]);
   assert.deepEqual(Array.from(context.dailyRoutes(14,'ella')[0].ids),[27]);
-  assert.deepEqual(Array.from(context.dailyRoutes(15,'ella')[0].ids),[27,28,10]);
-  assert.deepEqual(Array.from(context.dailyRoutes(16,'ella')[0].ids),[10,15,13,12]);
+  assert.deepEqual(Array.from(context.dailyRoutes(15,'ella')[0].ids),[27,28,29,15]);
+  assert.deepEqual(Array.from(context.dailyRoutes(16,'ella')[0].ids),[15,13,12]);
   const card=day=>html.match(new RegExp('<div class="stop" data-date="'+day+'"[\\s\\S]*?(?=<div class="stop" data-date=|<section class="panel" data-thread="plans")'))[0];
   assert.match(card(12),/Maria flies home/);
   assert.match(card(12),/Dive session · Unawatuna reefs or Galle wreck exterior/);
@@ -217,9 +217,11 @@ test('rainforest replaces final coast day with earlier diving and Galle retained
   assert.match(card(13),/Sinharaja forest walk/);
   assert.match(card(14),/full forest day/);
   assert.match(card(14),/Morning forest walk/);
-  assert.match(card(15),/Return to the coast/);
-  assert.match(card(15),/buffer|retry/i);
-  assert.match(card(16),/Unawatuna → Colombo/);
+  assert.match(card(15),/Taxi to Matara/);
+  assert.match(card(15),/coastal-line train/);
+  assert.match(card(15),/retry/i);
+  assert.match(card(16),/Colombo → airport area/);
+  assert.match(card(16),/Free morning in Colombo/);
 });
 
 test('first night is the user-confirmed Palitha Homestay booking', async () => {
