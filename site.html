@@ -594,6 +594,60 @@
       display: none
     }
 
+    .activity-marker span {
+      color: #146c61
+    }
+
+    .route-marker-pin {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      background: #fff;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+      position: relative
+    }
+
+    .route-marker-pin svg {
+      width: 13px;
+      height: 13px
+    }
+
+    .route-marker-n {
+      position: absolute;
+      right: -3px;
+      bottom: -3px;
+      min-width: 12px;
+      height: 12px;
+      padding: 0 2px;
+      border-radius: 6px;
+      background: currentColor;
+      color: #fff;
+      font: 700 9px/12px system-ui, sans-serif;
+      text-align: center
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      max-width: 340px;
+      background: rgba(255, 255, 255, .92);
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+      font-size: 12px
+    }
+
+    .map-legend .icon {
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+      margin-right: 3px
+    }
+
     .stop-map>a {
       display: inline-block;
       margin-top: 7px
@@ -2845,7 +2899,10 @@
       for (const route of routes) {
         const coords = route.ids.map(position); bounds.push(...coords);
         L.polyline(coords, { color: route.color, weight: 3, dashArray: route.optional ? '5 6' : undefined }).addTo(view.layer).bindPopup(route.label);
-        route.ids.forEach((id, i) => L.circleMarker(position(id), { radius: 5, color: route.color, fillOpacity: route.optional ? 0 : 0.8 }).addTo(view.layer).bindPopup((i + 1) + '. ' + routePoints[id][0] + ' · ' + route.label));
+        route.ids.forEach((id, i) => {
+          const icon = routePoints[id][4];
+          L.marker(position(id), { icon: L.divIcon({ className: 'route-marker', html: '<span class="route-marker-pin" style="color:' + route.color + (route.optional ? ';border-style:dashed' : '') + '"><svg class="icon"><use href="#' + icon + '" xlink:href="#' + icon + '"/></svg><b class="route-marker-n">' + (i + 1) + '</b></span>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(view.layer).bindPopup((i + 1) + '. ' + routePoints[id][0] + ' · ' + route.label);
+        });
       }
       view.map.fitBounds(bounds, { padding: [18, 18], maxZoom: 12, animate: false });
     }
@@ -2871,7 +2928,7 @@
       const tiles = () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', updateWhenIdle: true, keepBuffer: 1 });
       tiles().addTo(mainMap); routeLayers = L.layerGroup().addTo(mainMap);
       for (const point of [...points, routePoints[27]]) {
-        const marker = L.marker([point[2], point[3]], { icon: L.divIcon({ className: 'activity-marker', html: '<span style="background:white;border:1px solid #146c61;border-radius:50%;padding:4px;line-height:0"><svg class="icon" style="width:14px;height:14px;display:block"><use href="#' + point[4] + '"/></svg></span>', iconSize: [28, 28] }) }).addTo(mainMap);
+        const marker = L.marker([point[2], point[3]], { icon: L.divIcon({ className: 'activity-marker', html: '<span style="background:white;border:1px solid #146c61;border-radius:50%;padding:5px;line-height:0;color:#146c61;box-shadow:0 1px 3px rgba(0,0,0,.3)"><svg class="icon" style="width:15px;height:15px;display:block"><use href="#' + point[4] + '" xlink:href="#' + point[4] + '"/></svg></span>', iconSize: [30, 30] }) }).addTo(mainMap);
         const box = document.createElement('div'), heading = document.createElement('strong'), body = document.createElement('p'), a = document.createElement('a');
         heading.textContent = point[0]; body.textContent = point[1]; a.textContent = 'Navigation ↗'; a.target = '_blank'; a.rel = 'noopener';
         a.href = 'https://www.google.com/maps/search/?api=1&query=' + point[2] + ',' + point[3]; box.append(heading, body, a); marker.bindPopup(box);
@@ -2879,6 +2936,14 @@
       for (const [name, lat, lon] of [['Alternative · Yala', 6.28, 81.287], ['Alternative · Hikkaduwa diving', 6.14, 80.10], ['Alternative · Knuckles trekking', 7.45, 80.8]]) {
         L.circleMarker([lat, lon], { color: '#777', fillOpacity: 0, dashArray: '3 4', radius: 8 }).addTo(mainMap).bindPopup(name + ' · unconfirmed');
       }
+      const legend = L.control({ position: 'bottomright' });
+      legend.onAdd = () => {
+        const div = L.DomUtil.create('div', 'map-legend');
+        const entries = [['i-plane', 'Flight'], ['i-landmark', 'Sight or town'], ['i-bed', 'Overnight'], ['i-mountain', 'Hike or viewpoint'], ['i-train', 'Train'], ['i-paw', 'Safari'], ['i-dive', 'Diving'], ['i-fish', 'Sea trip'], ['i-leaf', 'Tea estate'], ['i-tree', 'Rainforest'], ['i-pin', 'Transfer point']];
+        div.innerHTML = entries.map(([icon, label]) => '<span><svg class="icon"><use href="#' + icon + '" xlink:href="#' + icon + '"/></svg>' + label + '</span>').join('');
+        return div;
+      };
+      legend.addTo(mainMap);
       mainMap.fitBounds(points.map(p => [p[2], p[3]]), { padding: [20, 20] });
       const cards = [...document.querySelectorAll('.local-map')];
       const initialiseMap = element => {
