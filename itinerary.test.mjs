@@ -39,7 +39,7 @@ test('both hike choices keep the shared train, safari and coast routes before Ma
     assert.ok(context.dailyRoutes(12,hike).some(r=>r.ids[0]===10&&r.ids.at(-1)===27),'Apostolos reaches Sinharaja on the 12th');
     assert.ok(context.dailyRoutes(13,hike).some(r=>r.ids.includes(27)),'Apostolos walks in Sinharaja on the 13th');
     assert.ok(context.dailyRoutes(14,hike).some(r=>r.ids.includes(29)),'Apostolos reaches Matara on the 14th');
-    assert.ok(context.dailyRoutes(15,hike).some(r=>r.ids[0]===15&&r.ids.at(-1)===13),'Apostolos moves to the airport area on the 15th');
+    assert.ok(context.dailyRoutes(15,hike).some(r=>r.ids[0]===29&&r.ids.at(-1)===13),'Apostolos travels Matara to Colombo to the airport area on the 15th');
     assert.ok(context.dailyRoutes(5,hike).some(r=>r.ids.includes(14)),'Polonnaruwa on arrival day');
     assert.ok(context.dailyRoutes(10,hike)[0].ids.includes(11),'Keep Galle');
   }
@@ -214,8 +214,8 @@ test('independent trip keeps one-off help where needed without bus references', 
 test('rainforest replaces final coast day with earlier diving and Galle retained', async () => {
   const html=await page(),context={};runInNewContext(mapScript(html),context);
   assert.deepEqual(Array.from(context.dailyRoutes(13,'ella')[0].ids),[27]);
-  assert.deepEqual(Array.from(context.dailyRoutes(14,'ella')[0].ids),[27,28,29,15]);
-  assert.deepEqual(Array.from(context.dailyRoutes(15,'ella')[0].ids),[15,13]);
+  assert.deepEqual(Array.from(context.dailyRoutes(14,'ella')[0].ids),[27,28,29]);
+  assert.deepEqual(Array.from(context.dailyRoutes(15,'ella')[0].ids),[29,15,13]);
   assert.deepEqual(Array.from(context.dailyRoutes(16,'ella')[0].ids),[13]);
   const card=day=>html.match(new RegExp('<div class="stop" data-date="'+day+'"[\\s\\S]*?(?=<div class="stop" data-date=|<section class="panel" data-thread="plans")'))[0];
   assert.match(card(12),/Maria flies home/);
@@ -228,9 +228,9 @@ test('rainforest replaces final coast day with earlier diving and Galle retained
   assert.match(card(13),/12–14 December/);
   assert.match(card(14),/taxi to Matara/i);
   assert.match(card(14),/coastal-line train/);
-  assert.match(card(15),/Free Colombo day/i);
+  assert.match(card(15),/coastal-line train/);
   assert.match(card(15),/airport area/i);
-  assert.match(card(15),/retry/i);
+  assert.match(card(15),/20:05/);
   assert.match(card(16),/Airport-area rest day/);
   assert.match(card(16),/Negombo/);
 });
