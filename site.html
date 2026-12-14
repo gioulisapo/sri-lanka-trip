@@ -323,35 +323,6 @@
       header {
         padding: 34px 22px
       }
-
-      #menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 24px;
-        padding: 10px 16px;
-        border: 1px solid rgb(220 241 233 / .45);
-        border-radius: 999px;
-        background: transparent;
-        color: #dcf1e9;
-        font: inherit;
-        cursor: pointer
-      }
-
-      header nav {
-        display: none
-      }
-
-      header nav.menu-open {
-        display: block
-      }
-
-      header nav.menu-open .quick-links {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        margin-top: 16px
-      }
     }
 
     @media print {
@@ -363,8 +334,18 @@
         display: none
       }
 
-      header nav {
-        display: block
+      header #quick-reference {
+        display: block;
+        position: static;
+        max-height: none;
+        overflow: visible;
+        background: transparent;
+        box-shadow: none;
+        color: inherit
+      }
+
+      #quick-reference a {
+        color: #dcf1e9
       }
 
       .layout {
@@ -386,7 +367,8 @@
 
     header {
       background: linear-gradient(120deg, #0e3733, #1c5950);
-      padding-top: 56px
+      padding-top: 56px;
+      position: relative
     }
 
     header h1 {
@@ -1183,8 +1165,43 @@
     }
   </style>
   <style>
+    #menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 10px 16px;
+      border: 1px solid rgb(220 241 233 / .45);
+      border-radius: 999px;
+      background: transparent;
+      color: #dcf1e9;
+      font: inherit;
+      cursor: pointer
+    }
+
     header #quick-reference {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      max-height: min(70vh, 560px);
+      overflow: auto;
+      margin-top: 12px;
+      padding: 16px 18px;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgb(10 28 26 / .28)
+    }
+
+    header #quick-reference.menu-open {
       display: block
+    }
+
+    #quick-reference a {
+      color: var(--accent)
     }
 
     #quick-reference-title {
@@ -1195,8 +1212,9 @@
 
     .quick-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
       list-style: none;
       margin: 0;
       padding: 0
@@ -1206,18 +1224,14 @@
       margin: 0
     }
 
-    #menu-toggle {
-      display: none
-    }
-
     .quick-links .go-today a {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: #dcf1e9;
-      color: #0e3733;
+      background: var(--accent);
+      color: #fff;
       font-weight: 650;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
       text-decoration: none
     }
@@ -1376,6 +1390,7 @@
 <li><a href="#food">Food</a></li>
 </ul>
 </nav>
+    <noscript><style>header #quick-reference{display:block;position:static;max-height:none;overflow:visible;margin-top:24px;background:transparent;box-shadow:none;color:inherit}#quick-reference a{color:#dcf1e9}.quick-links{flex-direction:row;flex-wrap:wrap;gap:4px 20px}</style></noscript>
   </header>
   <div class="text-editor" hidden="" id="text-editor">
     <div aria-label="Page text editing" class="text-editor-actions" role="group">
@@ -3492,7 +3507,7 @@
 })();
 // End day weather forecasts.
 
-// Mobile menu with a "Go today" shortcut.
+// Hamburger menu with a "Go today" shortcut.
 (() => {
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('quick-reference');
@@ -3501,30 +3516,34 @@
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('menu-open', open);
   };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle.addEventListener('click', event => {
+    event.stopPropagation();
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
   });
   nav.addEventListener('click', event => {
     if (event.target.closest('a')) setOpen(false);
   });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 850) setOpen(false);
-  });
   const goToday = document.getElementById('go-today');
   if (!goToday) return;
-  const now = new Date();
-  const inTrip = now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 4 && now.getDate() <= 17;
-  const day = inTrip ? now.getDate() : null;
-  const stop = day && document.querySelector('.stop[data-date="' + day + '"]');
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+  const part = type => Number(parts.find(entry => entry.type === type).value);
+  const month = part('month'), day = part('day');
+  const tripDay = month === 12 && day >= 4 && day <= 17 ? day : null;
+  const stop = tripDay && document.querySelector('.stop[data-date="' + tripDay + '"]');
   if (!stop) return;
-  const anchor = 'day-' + day;
+  const anchor = 'day-' + tripDay;
   if (!stop.id) stop.id = anchor;
   goToday.href = '#' + anchor;
   const when = document.getElementById('go-today-when');
-  if (when) when.textContent = day + ' Dec schedule';
+  if (when) when.textContent = tripDay + ' Dec schedule';
 })();
-// End mobile menu.
+// End hamburger menu.
 </body>
 
 </html>
