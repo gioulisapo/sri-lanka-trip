@@ -93,7 +93,8 @@
       border-left: 3px solid #c6dcd4;
       padding: 0 0 20px 18px;
       margin-left: 6px;
-      position: relative
+      position: relative;
+      scroll-margin-top: 18px
     }
 
     .stop:last-child {
@@ -322,11 +323,48 @@
       header {
         padding: 34px 22px
       }
+
+      #menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 24px;
+        padding: 10px 16px;
+        border: 1px solid rgb(220 241 233 / .45);
+        border-radius: 999px;
+        background: transparent;
+        color: #dcf1e9;
+        font: inherit;
+        cursor: pointer
+      }
+
+      header nav {
+        display: none
+      }
+
+      header nav.menu-open {
+        display: block
+      }
+
+      header nav.menu-open .quick-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 16px
+      }
     }
 
     @media print {
       header {
         padding: 25px
+      }
+
+      #menu-toggle {
+        display: none
+      }
+
+      header nav {
+        display: block
       }
 
       .layout {
@@ -1168,6 +1206,22 @@
       margin: 0
     }
 
+    #menu-toggle {
+      display: none
+    }
+
+    .quick-links .go-today a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #dcf1e9;
+      color: #0e3733;
+      font-weight: 650;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none
+    }
+
     .quick-links a {
       display: inline-flex;
       align-items: center;
@@ -1296,15 +1350,18 @@
   <symbol id="i-snow" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 17v.01M12 20v.01M16 17v.01M10 21v.01M14 18v.01"/></symbol>
   <symbol id="i-thunder" viewBox="0 0 24 24"><path transform="translate(0,-4)" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M13 12l-3 5h4l-3 5"/></symbol>
   <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
   <header>
     <div class="eyebrow">Family trip · 4–17 December 2026</div>
     <h1>Sri Lanka</h1>
     <p>5–17 December · mountains, culture, wildlife and diving · two travellers</p>
+    <button aria-controls="quick-reference" aria-expanded="false" id="menu-toggle" type="button"><svg aria-hidden="true" class="icon"><use href="#i-menu"/></svg>Menu</button>
     <nav aria-labelledby="quick-reference-title" id="quick-reference">
 <h2 id="quick-reference-title">Quick reference</h2>
 <ul class="quick-links">
+<li class="go-today"><a href="#itinerary" id="go-today"><svg aria-hidden="true" class="icon"><use href="#i-clock"/></svg>Go today · <span id="go-today-when">today's schedule</span></a></li>
 <li><a href="#flights">Flights</a></li>
 <li><a href="#itinerary">Day-by-day</a></li>
 <li><a href="#plans">Mountain hike</a></li>
@@ -3434,7 +3491,40 @@
   }
 })();
 // End day weather forecasts.
-  </script>
+
+// Mobile menu with a "Go today" shortcut.
+(() => {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('quick-reference');
+  if (!toggle || !nav) return;
+  const setOpen = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('menu-open', open);
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 850) setOpen(false);
+  });
+  const goToday = document.getElementById('go-today');
+  if (!goToday) return;
+  const now = new Date();
+  const inTrip = now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 4 && now.getDate() <= 17;
+  const day = inTrip ? now.getDate() : null;
+  const stop = day && document.querySelector('.stop[data-date="' + day + '"]');
+  if (!stop) return;
+  const anchor = 'day-' + day;
+  if (!stop.id) stop.id = anchor;
+  goToday.href = '#' + anchor;
+  const when = document.getElementById('go-today-when');
+  if (when) when.textContent = day + ' Dec schedule';
+})();
+// End mobile menu.
 </body>
 
 </html>
